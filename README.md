@@ -10,15 +10,15 @@ I exported every WhatsApp chat that covered my last years of secondary school an
 
 | | Secondary school | University | |
 |---|---:|---:|---|
-| Messages I send per day (mean) | **24.4** | **11.0** | −55%, p ≈ 10⁻³⁷ |
-| Days I send at least one message | 89% | 62% | |
-| My messages sent 00:00–05:59 | 6.3% | **12.4%** | ×2 |
-| My messages sent 06:00–11:59 | 13.5% | **5.7%** | mornings almost disappear |
-| Messages in school-class groups (all senders) | 20,520 | 13 | the class groups went silent |
+| Messages I send per day (mean) | **24.8** | **10.7** | −57%, p ≈ 10⁻³⁹ |
+| Days I send at least one message | 89% | 61% | |
+| My messages sent 00:00–05:59 | 6.2% | **13.0%** | ×2.1 |
+| My messages sent 06:00–11:59 | 13.6% | **5.5%** | mornings almost disappear |
+| Messages in school-class groups (all senders) | 20,515 | 13 | the class groups went silent |
 
-- A **change-point search on my own activity finds the break in October 2024**, one month after university started. It used no calendar information, so the data finds the transition by itself.
-- At university I text **less, but later**. Mornings are nearly empty, and the 00:00 hour alone carries more of my messages than 06:00–10:59 combined.
-- My social life **moved from class groups into a gaming group** (`EA_FC_F1_27`: 5k → 53k messages, ×10).
+- A **change-point search on my own activity finds the break in October 2024**, which starts 12 days after my first day of university (19 Sept 2024). It used no calendar information, so the data finds the transition by itself.
+- At university I text **less, but later**. Mornings are nearly empty, and the 00:00 hour alone (7.2%) carries more of my messages than 06:00–10:59 combined (1.3%).
+- My social life **moved from class groups into a gaming group** (`EA_FC_F1_27`: 5k → 52k messages, ×10).
 
 ---
 
@@ -40,9 +40,9 @@ I exported every WhatsApp chat that covered my last years of secondary school an
 
 **Life phases** (set at the top of [`src/analysis.py`](src/analysis.py)):
 
-- Secondary school: until **30 Jun 2024**
-- Summer gap: Jul–Aug 2024 (left out of the before/after tests)
-- University: from **1 Sep 2024**
+- Secondary school: until graduation on **14 Jun 2024** (inclusive)
+- Summer gap: 15 Jun – 18 Sep 2024 (left out of the before/after tests)
+- University: from the first day on **19 Sep 2024**
 
 ## 2. Monthly volume
 
@@ -58,7 +58,7 @@ I took the mean number of messages *I* send per day in each month (log scale) an
 
 ![Change-point](figures/03_changepoint.png)
 
-**Detected break: October 2024.** Before it I sent 24.5 messages/day, after it 10.7/day (−56%). The search only sees the message counts, so its agreement with the real calendar is evidence that the drop comes from the transition itself.
+**Detected break: October 2024**, the first full month after university started on 19 Sept. Before it I sent 24.5 messages/day, after it 10.7/day (−56%). The search only sees the message counts, so its agreement with the real calendar is evidence that the drop comes from the transition itself.
 
 ## 4. Time of day
 
@@ -66,11 +66,11 @@ I took the mean number of messages *I* send per day in each month (log scale) an
 
 | phase | 00–05 | 06–11 | 12–17 | 18–23 |
 |:--|--:|--:|--:|--:|
-| Secondary school | 6.3% | 13.5% | 37.2% | 43.0% |
-| University | **12.4%** | **5.7%** | 38.9% | 43.0% |
+| Secondary school | 6.2% | 13.6% | 37.1% | 43.1% |
+| University | **13.0%** | **5.5%** | 38.9% | 42.6% |
 
-- **School:** there is a visible gap during lesson hours, then activity peaks at 16:00 (after school) and 19:00.
-- **University:** almost nothing before 11:00. The peaks move to 13:00 and 22:00–23:00, and **00:00** (6.8% of my messages) is now busier than every hour from 01:00 to 11:00.
+- **School:** activity peaks at 16:00 (after school) and 19:00.
+- **University:** almost nothing before 11:00. The peaks move to 13:00 and 22:00–23:00, and **00:00** (7.2% of my messages) is now busier than every hour from 01:00 to 11:00.
 
 ![Weekly rhythm](figures/05_weekday_hour_heatmap.png)
 
@@ -80,10 +80,10 @@ All tests use only messages **I** sent, and compare secondary school with univer
 
 | # | Hypothesis | Test | Result |
 |---|---|---|---|
-| H1 | The time-of-day distribution of my messages changed | χ² independence, phase × 4 time bins | χ² = 557, p ≈ 2·10⁻¹²⁰, Cramér's V = 0.16 → **supported** (small-to-moderate effect) |
-| H2 | I text *later* at university | One-sided Mann-Whitney U on "owl hour" (00–05 counted as 24–29) | mean 17.1 → 18.2, p ≈ 2·10⁻⁶⁰ → **supported** |
-| H3 | My daily message volume differs | Mann-Whitney U on messages/day (incl. zero days) | 24.4 → 11.0 per day, p ≈ 2·10⁻³⁷ → **supported** |
-| — | My messages got shorter | Mann-Whitney U on words/message | median 4 → 4, p = 0.57 → **no evidence** |
+| H1 | The time-of-day distribution of my messages changed | χ² independence, phase × 4 time bins | χ² = 614, p ≈ 9·10⁻¹³³, Cramér's V = 0.17 → **supported** (small-to-moderate effect) |
+| H2 | I text *later* at university | One-sided Mann-Whitney U on "owl hour" (00–05 counted as 24–29) | mean 17.1 → 18.3, p ≈ 1·10⁻⁶⁹ → **supported** |
+| H3 | My daily message volume differs | Mann-Whitney U on messages/day (incl. zero days) | 24.8 → 10.7 per day, p ≈ 8·10⁻⁴⁰ → **supported** |
+| — | My messages got shorter | Mann-Whitney U on words/message | median 4 → 4, p = 0.64 → **no evidence** |
 
 The full auto-generated output is in [`results/summary.md`](results/summary.md).
 
