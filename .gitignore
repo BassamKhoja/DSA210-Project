@@ -1,0 +1,10 @@
+# Raw WhatsApp exports and parsed messages contain private conversations: never commit them
+data/
+*.zip
+_chat.txt
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
