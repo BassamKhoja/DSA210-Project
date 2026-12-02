@@ -6,6 +6,8 @@ I exported every WhatsApp chat that covered my last years of secondary school an
 
 > **How did moving from secondary school to university change *when* and *how much* I talk to people?**
 
+📓 **Step-by-step walkthrough:** [`analysis_walkthrough.ipynb`](analysis_walkthrough.ipynb) covers parsing, monthly volume, change-point detection and the hypothesis tests, with an explanation of each step.
+
 ## TL;DR
 
 | | Secondary school | University | |
@@ -27,12 +29,14 @@ I exported every WhatsApp chat that covered my last years of secondary school an
 | chat | type | messages | sent by me | active |
 |:--|:--|--:|--:|:--|
 | Spice_Girls | close friends | 127,084 | 15,369 | 2022-12 → 2026-11 |
-| EA_FC_F1_27 | friends / gaming | 59,599 | 6,020 | 2024-04 → 2026-11 |
+| EA_FC_F1_27 | friends / gaming | 59,599 | 6,020 | 2024-04 → 2026-11 ¹ |
 | Grade_12_B2 | school class | 13,384 | 512 | 2023-09 → 2026-11 |
 | Grade_11B1 | school class | 7,153 | 1,355 | 2022-12 → 2026-11 |
 | Minecraft | friends / gaming | 2,815 | 374 | 2024-05 → 2026-10 |
 | Friend_DM | 1-on-1 | 1,557 | 945 | 2024-07 → 2026-10 |
 | Grade_10b2 | school class | 3 | 0 | (history mostly cleared) |
+
+¹ I created the group on 13 Jan 2023, but the export contains no messages until 7 Apr 2024. The only 2023 lines are WhatsApp's own "encryption" and "group created" notices, which the parser drops on purpose as system lines.
 
 **Source:** WhatsApp → *Export chat → Without media* (iOS format, `[d.mm.yyyy, hh:mm:ss] Sender: text`).
 
@@ -104,9 +108,13 @@ pip install -r requirements.txt
 # unzip each "WhatsApp Chat - <name>.zip" into data/raw/<name>/_chat.txt
 python src/parse_chats.py         # -> data/processed/messages.pkl (pseudonymised, git-ignored)
 python src/analysis.py            # -> figures/*.png, results/summary.md
+
+# or run the whole thing as a notebook (same figures, with explanations):
+jupyter nbconvert --to notebook --execute --inplace analysis_walkthrough.ipynb
 ```
 
 ```
+analysis_walkthrough.ipynb   step-by-step notebook (reuses the code in src/)
 src/parse_chats.py   parsing: timestamps, multi-line messages, system/media/deleted flags, pseudonyms
 src/analysis.py      charts, change-point detection, hypothesis tests
 figures/             charts used above
