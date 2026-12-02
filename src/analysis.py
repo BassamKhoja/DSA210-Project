@@ -25,8 +25,9 @@ RES = ROOT / "results"
 
 # --- Life phases ------------------------------------------------------------
 # Edit these if your real dates differ; every chart and test uses them.
-GRADUATION = pd.Timestamp("2024-06-30")   # end of secondary school (Grade 12)
-UNI_START = pd.Timestamp("2024-09-01")    # first semester at university
+GRADUATION = pd.Timestamp("2024-06-14")   # graduation day: last day of secondary school (Grade 12)
+UNI_START = pd.Timestamp("2024-09-19")    # first day of university
+SCHOOL_END = GRADUATION.normalize() + pd.DateOffset(days=1)  # exclusive bound
 LAST_FULL_MONTH = pd.Period("2026-11", "M")  # export taken early Dec 2026 -> drop partial month
 
 PHASE_ORDER = ["Secondary school", "Summer gap", "University"]
@@ -48,7 +49,8 @@ def say(*lines: str) -> None:
 
 def phase_of(ts: pd.Series) -> pd.Series:
     return pd.Series(
-        np.select([ts <= GRADUATION, ts < UNI_START], PHASE_ORDER[:2], PHASE_ORDER[2]),
+        # whole graduation day counts as school; summer gap runs until the day before uni starts
+        np.select([ts < SCHOOL_END, ts < UNI_START], PHASE_ORDER[:2], PHASE_ORDER[2]),
         index=ts.index,
     )
 
@@ -152,8 +154,9 @@ def changepoint(df: pd.DataFrame) -> None:
     say(f"Least-squares change-point on log(mean daily messages I send, per month): **{cp:%B %Y}**.",
         f"- Before: {before.mean():.1f} msgs/day · After: {after.mean():.1f} msgs/day "
         f"({after.mean() / before.mean() - 1:+.0%})",
-        f"- Assumed calendar: graduation {GRADUATION:%b %Y}, university start {UNI_START:%b %Y} "
-        f"→ detected break is {(cp.to_period('M') - UNI_START.to_period('M')).n:+d} months from university start.", "")
+        f"- Calendar: graduation {GRADUATION:%d %b %Y}, university start {UNI_START:%d %b %Y} "
+        f"→ detected break begins {(cp - UNI_START).days:+d} days from university start "
+        f"(monthly resolution).", "")
 
     fig, ax = plt.subplots(figsize=(13, 4))
     ax.bar(monthly.index, monthly.values, width=25, color="#4C72B0", alpha=0.8, label="mean msgs/day I send")
@@ -175,7 +178,7 @@ def time_of_day(df: pd.DataFrame) -> None:
 
     # hour distribution (normalised so phases of different length are comparable)
     dist = (me.groupby("phase", observed=True)["hour"].value_counts(normalize=True)
-              .unstack(0).reindex(range(24), fill_value=0))
+              .unstack(0).reindex(range(24)).fillna(0))
     fig, ax = plt.subplots(figsize=(12, 4.5))
     for p in dist.columns:
         ax.plot(dist.index, dist[p], marker="o", lw=2, color=PHASE_COLORS[p], label=p)
@@ -187,6 +190,8 @@ def time_of_day(df: pd.DataFrame) -> None:
     ax.legend()
     fig.savefig(FIG / "04_hour_profile_by_phase.png")
     plt.close(fig)
+    say("Hourly share of my messages (%):", "",
+        (dist * 100).round(1).T.to_markdown(), "")
 
     # weekday x hour heatmaps
     days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
