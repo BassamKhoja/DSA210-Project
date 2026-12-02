@@ -22,47 +22,54 @@
 
 Least-squares change-point on log(mean daily messages I send, per month): **October 2024**.
 - Before: 24.5 msgs/day · After: 10.7 msgs/day (-56%)
-- Assumed calendar: graduation Jun 2024, university start Sep 2024 → detected break is +1 months from university start.
+- Calendar: graduation 14 Jun 2024, university start 19 Sep 2024 → detected break begins +12 days from university start (monthly resolution).
 
 ## Volume by phase
 
 | phase            |   days |   mean |   median |   active_day_share |
 |:-----------------|-------:|-------:|---------:|-------------------:|
-| Secondary school |    568 |  24.43 |     13   |               0.89 |
-| Summer gap       |     62 |  26.69 |     18.5 |               0.95 |
-| University       |    821 |  11.02 |      2   |               0.62 |
+| Secondary school |    552 |  24.81 |       13 |               0.89 |
+| Summer gap       |     96 |  23.8  |       15 |               0.93 |
+| University       |    803 |  10.7  |        2 |               0.61 |
 
 **H3 – my daily messaging volume differs between school and university.**
-Mann-Whitney U on messages/day: p=2.37e-37 (school mean 24.4/day, university mean 11.0/day).
+Mann-Whitney U on messages/day: p=7.69e-40 (school mean 24.8/day, university mean 10.7/day).
 
 Messages per chat by phase (all senders):
 
 | chat        |   Secondary school |   University |   University / school |
 |:------------|-------------------:|-------------:|----------------------:|
-| Spice_Girls |              83971 |        37250 |                  0.44 |
-| EA_FC_F1_27 |               5161 |        52956 |                 10.26 |
-| Grade_12_B2 |              13369 |            8 |                  0    |
+| Spice_Girls |              83017 |        35587 |                  0.43 |
+| EA_FC_F1_27 |               5107 |        52201 |                 10.22 |
+| Grade_12_B2 |              13364 |            8 |                  0    |
 | Grade_11B1  |               7151 |            2 |                  0    |
-| Minecraft   |               1353 |           97 |                  0.07 |
-| Friend_DM   |                  0 |         1392 |                nan    |
+| Minecraft   |               1353 |            2 |                  0    |
+| Friend_DM   |                  0 |         1352 |                nan    |
 | Grade_10b2  |                  0 |            3 |                nan    |
 
-Words per text message: school median 4 (mean 5.96), university median 4 (mean 4.61); Mann-Whitney p=5.70e-01.
+Words per text message: school median 4 (mean 5.98), university median 4 (mean 4.62); Mann-Whitney p=6.35e-01.
+
+Hourly share of my messages (%):
+
+| phase            |   0 |   1 |   2 |   3 |   4 |   5 |   6 |   7 |   8 |   9 |   10 |   11 |   12 |   13 |   14 |   15 |   16 |   17 |   18 |   19 |   20 |   21 |   22 |   23 |
+|:-----------------|----:|----:|----:|----:|----:|----:|----:|----:|----:|----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|
+| Secondary school | 3.7 | 1.8 | 0.5 | 0.2 | 0   | 0.1 |   0 | 0.6 | 2.1 | 2.5 |  3.4 |  5   |  4.7 |  6   |  4.6 |  7   |  8.7 |  6.2 |  5.7 |  9.8 |  7.8 |  7.2 |  8   |  4.7 |
+| University       | 7.2 | 2   | 3.3 | 0.4 | 0.1 | 0.1 |   0 | 0   | 0   | 0.3 |  1   |  4.2 |  4.9 |  7.7 |  7.4 |  7.3 |  6.6 |  5   |  4.9 |  7.6 |  6   |  7   |  8.5 |  8.6 |
 
 ## Time-of-day results
 
 | phase            | night 00-05   | morning 06-11   | afternoon 12-17   | evening 18-23   |
 |:-----------------|:--------------|:----------------|:------------------|:----------------|
-| Secondary school | 6.3%          | 13.5%           | 37.2%             | 43.0%           |
-| University       | 12.4%         | 5.7%            | 38.9%             | 43.0%           |
+| Secondary school | 6.2%          | 13.6%           | 37.1%             | 43.1%           |
+| University       | 13.0%         | 5.5%            | 38.9%             | 42.6%           |
 
 **H1 – the distribution of my messages over the day changed after starting university.**
-χ² test of independence (phase × time-of-day bin): χ²=557.1, dof=3, p=1.97e-120, Cramér's V=0.156.
+χ² test of independence (phase × time-of-day bin): χ²=614.0, dof=3, p=9.20e-133, Cramér's V=0.166.
 
 **H2 – I text later at night at university** (hours 00–05 counted as 24–29, i.e. part of the previous evening).
-Median 'owl hour': school 17:00 vs university 18:00 (mean 17.11 vs 18.19). One-sided Mann-Whitney U: p=1.78e-60.
-Late-night share (00–05): school 6.3% vs university 12.4%.
+Median 'owl hour': school 17:00 vs university 19:00 (mean 17.10 vs 18.29). One-sided Mann-Whitney U: p=1.27e-69.
+Late-night share (00–05): school 6.2% vs university 13.0%.
 
 **Weekday vs weekend (mean msgs on active days)**
-- School: weekday 26.8, weekend 29.1
-- University: weekday 18.4, weekend 16.2
+- School: weekday 26.9, weekend 29.7
+- University: weekday 17.8, weekend 16.6
