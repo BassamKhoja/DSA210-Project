@@ -1,0 +1,7 @@
+{
+  "_comment": "Copy to data/instagram_chats.json (git-ignored) and list the inbox folders to include. Keys are folder names under your_instagram_activity/messages/inbox, copied to data/raw/instagram/. 'label' is the name used in all public charts; 'type' is direct or friends.",
+  "chats": {
+    "somefriend_1234567890123456": {"label": "IG_DM_1",   "type": "direct"},
+    "groupname_9876543210987654":  {"label": "IG_group_1", "type": "friends"}
+  }
+}
