@@ -2,74 +2,131 @@
 
 ## Dataset overview
 
-- Messages (excluding system notices): **211,595**
-- Sent by me: **24,575** (11.6%)
-- Distinct pseudonymised senders: **78**
+- Messages (excluding system notices): **374,894**
+- Sent by me: **62,542** (16.7%)
+- Distinct pseudonymised senders: **134**
 - Period: **11 Dec 2022 → 30 Nov 2026**
-- Media messages: 10.2%, deleted: 0.3%
+- Media / non-text messages: 10.7%, deleted: 0.2%
 
-| chat        | type           |   messages |   mine |   senders | first      | last       | my_share   |
-|:------------|:---------------|-----------:|-------:|----------:|:-----------|:-----------|:-----------|
-| Spice_Girls | friends        |     127084 |  15369 |        10 | 2022-12-11 | 2026-11-28 | 12.1%      |
-| EA_FC_F1_27 | friends_gaming |      59599 |   6020 |         7 | 2024-04-07 | 2026-11-30 | 10.1%      |
-| Grade_12_B2 | school_class   |      13384 |    512 |        40 | 2023-09-26 | 2026-11-28 | 3.8%       |
-| Grade_11B1  | school_class   |       7153 |   1355 |        28 | 2022-12-11 | 2026-11-04 | 18.9%      |
-| Minecraft   | friends_gaming |       2815 |    374 |         9 | 2024-05-01 | 2026-10-08 | 13.3%      |
-| Friend_DM   | direct         |       1557 |    945 |         2 | 2024-07-27 | 2026-10-29 | 60.7%      |
-| Grade_10b2  | school_class   |          3 |      0 |         3 | 2026-08-25 | 2026-10-08 | 0.0%       |
+| chat_name         | platform   | type           |   messages |   mine |   senders | first      | last       | my_share   |
+|:------------------|:-----------|:---------------|-----------:|-------:|----------:|:-----------|:-----------|:-----------|
+| Spice_Girls       | whatsapp   | friends        |     127084 |  15369 |        10 | 2022-12-11 | 2026-11-28 | 12.1%      |
+| EA_FC_F1_27       | whatsapp   | friends_gaming |      59599 |   6020 |         7 | 2024-04-07 | 2026-11-30 | 10.1%      |
+| Grade_12_B2       | whatsapp   | school_class   |      13384 |    512 |        40 | 2023-09-26 | 2026-11-28 | 3.8%       |
+| Grade_11B1        | whatsapp   | school_class   |       7153 |   1355 |        28 | 2022-12-11 | 2026-11-04 | 18.9%      |
+| Minecraft         | whatsapp   | friends_gaming |       2815 |    374 |         9 | 2024-05-01 | 2026-10-08 | 13.3%      |
+| Friend_DM         | whatsapp   | direct         |       1557 |    945 |         2 | 2024-07-27 | 2026-10-29 | 60.7%      |
+| Grade_10b2        | whatsapp   | school_class   |          3 |      0 |         3 | 2026-08-25 | 2026-10-08 | 0.0%       |
+| IG_cancelled_crew | instagram  | friends        |      82629 |  18464 |        12 | 2025-01-09 | 2026-09-23 | 22.3%      |
+| IG_group_2        | instagram  | friends        |      37419 |   6413 |        33 | 2024-09-12 | 2025-12-31 | 17.1%      |
+| IG_Freds          | instagram  | friends        |       9112 |   2006 |         5 | 2026-09-21 | 2026-11-30 | 22.0%      |
+| IG_awowowo        | instagram  | friends        |       8571 |   1233 |        11 | 2024-11-03 | 2025-03-27 | 14.4%      |
+| IG_GC             | instagram  | friends        |       6009 |   1976 |         9 | 2023-12-04 | 2026-11-29 | 32.9%      |
+| IG_DM_3           | instagram  | direct         |       5215 |   2622 |         2 | 2024-09-22 | 2026-11-30 | 50.3%      |
+| IG_awooo_2        | instagram  | friends        |       3860 |    755 |        11 | 2024-11-02 | 2025-01-15 | 19.6%      |
+| IG_DM_1           | instagram  | direct         |       3810 |   2032 |         2 | 2024-09-03 | 2026-11-26 | 53.3%      |
+| IG_DM_2           | instagram  | direct         |       3434 |   1834 |         2 | 2026-02-10 | 2026-07-22 | 53.4%      |
+| IG_group_1        | instagram  | friends        |       2038 |    367 |        20 | 2025-03-25 | 2026-11-30 | 18.0%      |
+| IG_group_3        | instagram  | friends        |       1202 |    265 |         6 | 2024-10-30 | 2024-12-04 | 22.0%      |
 
 ## Data-driven transition point
 
-Least-squares change-point on log(mean daily messages I send, per month): **October 2024**.
-- Before: 24.5 msgs/day · After: 10.7 msgs/day (-56%)
-- Calendar: graduation 14 Jun 2024, university start 19 Sep 2024 → detected break begins +12 days from university start (monthly resolution).
+Least-squares change-point on log(mean daily messages I send, per month): **April 2024**.
+- Before: 22.5 msgs/day · After: 53.1 msgs/day (+136%)
+- Calendar: graduation 14 Jun 2024, university start 19 Sep 2024 → detected break begins -171 days from university start (monthly resolution).
 
 ## Volume by phase
 
 | phase            |   days |   mean |   median |   active_day_share |
 |:-----------------|-------:|-------:|---------:|-------------------:|
-| Secondary school |    552 |  24.81 |       13 |               0.89 |
-| Summer gap       |     96 |  23.8  |       15 |               0.93 |
-| University       |    803 |  10.7  |        2 |               0.61 |
+| Secondary school |    552 |  26.24 |     14   |               0.9  |
+| Summer gap       |     96 |  51.34 |     26.5 |               0.98 |
+| University       |    803 |  53.71 |     36   |               0.97 |
 
 **H3 – my daily messaging volume differs between school and university.**
-Mann-Whitney U on messages/day: p=7.69e-40 (school mean 24.8/day, university mean 10.7/day).
+Mann-Whitney U on messages/day: p=4.51e-32 (school mean 26.2/day, university mean 53.7/day).
 
 Messages per chat by phase (all senders):
 
-| chat        |   Secondary school |   University |   University / school |
-|:------------|-------------------:|-------------:|----------------------:|
-| Spice_Girls |              83017 |        35587 |                  0.43 |
-| EA_FC_F1_27 |               5107 |        52201 |                 10.22 |
-| Grade_12_B2 |              13364 |            8 |                  0    |
-| Grade_11B1  |               7151 |            2 |                  0    |
-| Minecraft   |               1353 |            2 |                  0    |
-| Friend_DM   |                  0 |         1352 |                nan    |
-| Grade_10b2  |                  0 |            3 |                nan    |
+| chat_name         |   Secondary school |   University |   University / school |
+|:------------------|-------------------:|-------------:|----------------------:|
+| Spice_Girls       |              83017 |        35587 |                  0.43 |
+| EA_FC_F1_27       |               5107 |        52201 |                 10.22 |
+| Grade_12_B2       |              13364 |            8 |                  0    |
+| Grade_11B1        |               7151 |            2 |                  0    |
+| Minecraft         |               1353 |            2 |                  0    |
+| Friend_DM         |                  0 |         1352 |                nan    |
+| Grade_10b2        |                  0 |            3 |                nan    |
+| IG_cancelled_crew |                  0 |        82629 |                nan    |
+| IG_group_2        |                  0 |        25731 |                nan    |
+| IG_Freds          |                  0 |         9112 |                nan    |
+| IG_awowowo        |                  0 |         8571 |                nan    |
+| IG_GC             |               3336 |         1049 |                  0.31 |
+| IG_DM_3           |                  0 |         5215 |                nan    |
+| IG_awooo_2        |                  0 |         3860 |                nan    |
+| IG_DM_1           |                  0 |         3693 |                nan    |
+| IG_DM_2           |                  0 |         3434 |                nan    |
+| IG_group_1        |                  0 |         2038 |                nan    |
+| IG_group_3        |                  0 |         1202 |                nan    |
 
-Words per text message: school median 4 (mean 5.98), university median 4 (mean 4.62); Mann-Whitney p=6.35e-01.
+Words per text message: school median 4 (mean 5.89), university median 3 (mean 4.30); Mann-Whitney p=1.20e-06.
 
 Hourly share of my messages (%):
 
 | phase            |   0 |   1 |   2 |   3 |   4 |   5 |   6 |   7 |   8 |   9 |   10 |   11 |   12 |   13 |   14 |   15 |   16 |   17 |   18 |   19 |   20 |   21 |   22 |   23 |
 |:-----------------|----:|----:|----:|----:|----:|----:|----:|----:|----:|----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|
-| Secondary school | 3.7 | 1.8 | 0.5 | 0.2 | 0   | 0.1 |   0 | 0.6 | 2.1 | 2.5 |  3.4 |  5   |  4.7 |  6   |  4.6 |  7   |  8.7 |  6.2 |  5.7 |  9.8 |  7.8 |  7.2 |  8   |  4.7 |
-| University       | 7.2 | 2   | 3.3 | 0.4 | 0.1 | 0.1 |   0 | 0   | 0   | 0.3 |  1   |  4.2 |  4.9 |  7.7 |  7.4 |  7.3 |  6.6 |  5   |  4.9 |  7.6 |  6   |  7   |  8.5 |  8.6 |
+| Secondary school | 3.6 | 1.8 | 0.4 | 0.2 | 0   | 0.1 |   0 | 0.6 | 2.2 | 2.4 |  3.3 |  5   |  4.6 |  5.7 |  4.5 |  6.7 |  8.3 |  6.7 |  5.6 | 11.1 |  7.7 |    7 |  7.8 |  4.7 |
+| University       | 7   | 7   | 5.4 | 1.5 | 0.5 | 0.2 |   0 | 0.1 | 0.4 | 1.1 |  2.2 |  3.8 |  5.1 |  7.3 |  6.5 |  6.3 |  5.5 |  5.6 |  4.6 |  4.4 |  4.5 |    6 |  7.4 |  7.7 |
 
 ## Time-of-day results
 
 | phase            | night 00-05   | morning 06-11   | afternoon 12-17   | evening 18-23   |
 |:-----------------|:--------------|:----------------|:------------------|:----------------|
-| Secondary school | 6.2%          | 13.6%           | 37.1%             | 43.1%           |
-| University       | 13.0%         | 5.5%            | 38.9%             | 42.6%           |
+| Secondary school | 6.2%          | 13.5%           | 36.4%             | 43.9%           |
+| University       | 21.5%         | 7.6%            | 36.3%             | 34.5%           |
 
 **H1 – the distribution of my messages over the day changed after starting university.**
-χ² test of independence (phase × time-of-day bin): χ²=614.0, dof=3, p=9.20e-133, Cramér's V=0.166.
+χ² test of independence (phase × time-of-day bin): χ²=2,115.5, dof=3, p=< 1e-300, Cramér's V=0.192.
 
 **H2 – I text later at night at university** (hours 00–05 counted as 24–29, i.e. part of the previous evening).
-Median 'owl hour': school 17:00 vs university 19:00 (mean 17.10 vs 18.29). One-sided Mann-Whitney U: p=1.27e-69.
-Late-night share (00–05): school 6.2% vs university 13.0%.
+Median 'owl hour': school 18:00 vs university 19:00 (mean 17.15 vs 18.65). One-sided Mann-Whitney U: p=1.00e-217.
+Late-night share (00–05): school 6.2% vs university 21.5%.
 
 **Weekday vs weekend (mean msgs on active days)**
-- School: weekday 26.9, weekend 29.7
-- University: weekday 17.8, weekend 16.6
+- School: weekday 27.9, weekend 31.7
+- University: weekday 57.7, weekend 50.6
+
+## WhatsApp vs Instagram
+
+Instagram share of university-phase messages: 62.2% of all, 80.1% of mine.
+
+Total messages by platform (senders are counted per platform; the same person on both counts once in the total only if the display name matches):
+
+| platform   |   chats |   messages |   sent_by_me |   senders | first      | last       |
+|:-----------|--------:|-----------:|-------------:|----------:|:-----------|:-----------|
+| whatsapp   |       7 |     211595 |        24575 |        78 | 2022-12-11 | 2026-11-30 |
+| instagram  |      11 |     163299 |        37967 |        61 | 2023-12-04 | 2026-11-30 |
+| total      |      18 |     374894 |        62542 |       134 | 2022-12-11 | 2026-11-30 |
+
+Messages by phase and platform (all senders):
+
+| phase            |   instagram |   whatsapp |
+|:-----------------|------------:|-----------:|
+| Secondary school |        3336 |     109992 |
+| Summer gap       |       13429 |      12448 |
+| University       |      146534 |      89155 |
+
+**Does adding Instagram change the university picture?** (my own messages)
+
+|                                       | WhatsApp only   | WhatsApp + Instagram   |
+|:--------------------------------------|:----------------|:-----------------------|
+| my msgs/day – school                  | 24.8            | 26.2                   |
+| my msgs/day – university              | 10.7            | 53.7                   |
+| change school → university            | -57%            | +105%                  |
+| active days – university              | 61.3%           | 96.5%                  |
+| late-night share (00–05) – school     | 6.2%            | 6.2%                   |
+| late-night share (00–05) – university | 13.0%           | 21.5%                  |
+| morning share (06–11) – university    | 5.5%            | 7.6%                   |
+| detected change-point                 | Oct 2024        | Apr 2024               |
+
+Clock check (university phase, my messages, Instagram converted Pacific → Istanbul): hour profiles of the two platforms correlate r=0.81 with no further shift; best alignment at -1 h (r=0.85).
