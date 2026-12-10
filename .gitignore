@@ -1,7 +1,6 @@
 # Raw chat exports, parsed messages and the private Instagram config contain private
-# conversations: never commit them. Only data/external/ (public event calendars) is tracked.
-data/*
-!data/external/
+# conversations: never commit them
+data/
 *.zip
 _chat.txt
 
