@@ -6,7 +6,9 @@ Run after `python src/parse_chats.py`:
     python src/language.py      -> figures/10_language_share.png, results/language_summary.md
 
 Each test compares secondary school with university, for WhatsApp, Instagram and both
-combined, and for my messages and for all senders (6 tests, Holm-corrected together).
+combined, and for my messages and for all senders; a comparison is skipped when a phase has
+fewer than 50 text messages (Instagram has no school-phase chats). The tests that run are
+Holm-corrected together.
 """
 from __future__ import annotations
 
