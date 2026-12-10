@@ -113,7 +113,7 @@ def overview(df: pd.DataFrame) -> None:
 # --- 2. Monthly volume -------------------------------------------------------
 def monthly_volume(df: pd.DataFrame) -> pd.DataFrame:
     # WhatsApp chats individually, Instagram as one band (11 extra bands would be unreadable;
-    # the per-platform breakdown is in section 6)
+    # the per-platform split is in section 6)
     band = df["chat_name"].where(df["platform"] == "whatsapp", "Instagram (11 chats)")
     m = df.assign(band=band).groupby(["month", "band"]).size().unstack(fill_value=0)
     m = m.reindex(columns=[c for c in WA_CHATS + ["Instagram (11 chats)"] if c in m.columns])
@@ -172,7 +172,7 @@ def changepoint(df: pd.DataFrame) -> None:
     say(f"Least-squares change-point on log(mean daily messages I send, per month): **{cp:%B %Y}**.",
         f"- Before: {before:.1f} msgs/day · After: {after:.1f} msgs/day ({after / before - 1:+.0%})",
         f"- Calendar: graduation {GRADUATION:%d %b %Y}, university start {UNI_START:%d %b %Y} "
-        f"→ detected break begins {(cp - UNI_START).days:+d} days from university start "
+        f"→ detected change-point is {(cp - UNI_START).days:+d} days from university start "
         f"(monthly resolution).", "")
 
     fig, ax = plt.subplots(figsize=(13, 4))
@@ -184,7 +184,7 @@ def changepoint(df: pd.DataFrame) -> None:
     shade_phases(ax)
     # label on the side away from the graduation/university labels
     left = cp < GRADUATION
-    ax.text(cp, ax.get_ylim()[1] * 0.75, f"detected break: {cp:%b %Y} " if left else f" detected break: {cp:%b %Y}",
+    ax.text(cp, ax.get_ylim()[1] * 0.75, f"change-point: {cp:%b %Y} " if left else f" change-point: {cp:%b %Y}",
             color="crimson", ha="right" if left else "left")
     ax.legend(loc="upper right", fontsize=9)
     fig.savefig(FIG / "03_changepoint.png")
