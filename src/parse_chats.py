@@ -24,14 +24,15 @@ OUT_DIR = ROOT / "data" / "processed"
 
 OWNER = "Bassam"  # the phone owner's display name in the exports
 
-# folder name in data/raw -> label used in the analysis
+# folder name in data/raw -> label used in the analysis. The 1-on-1 chat's export folder is
+# named Friend_DM (not the contact's name) so that no real name appears in this public repo.
 CHAT_LABELS = {
     "Spice_Girls": "Spice_Girls",
     "EA_FC_F1_27": "EA_FC_F1_27",
     "12_B2": "Grade_12_B2",
     "Grade_11B1": "Grade_11B1",
     "Minecraft": "Minecraft",
-    "Friend_DM": "Friend_DM",  # 1-on-1 chat; label anonymised because the repo is public
+    "Friend_DM": "Friend_DM",  # 1-on-1 chat
     "Grade_10b2": "Grade_10b2",
 }
 
