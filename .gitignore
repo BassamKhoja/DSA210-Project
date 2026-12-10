@@ -1,5 +1,7 @@
-# Raw WhatsApp exports and parsed messages contain private conversations: never commit them
-data/
+# Raw chat exports, parsed messages and the private Instagram config contain private
+# conversations: never commit them. Only data/external/ (public event calendars) is tracked.
+data/*
+!data/external/
 *.zip
 _chat.txt
 
