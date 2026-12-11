@@ -24,15 +24,13 @@ OUT_DIR = ROOT / "data" / "processed"
 
 OWNER = "Bassam"  # the phone owner's display name in the exports
 
-# folder name in data/raw -> label used in the analysis. The 1-on-1 chat's export folder is
-# named Friend_DM (not the contact's name) so that no real name appears in this public repo.
+# folder name in data/raw -> label used in the analysis
 CHAT_LABELS = {
     "Close_Friends_1": "Close_Friends_1",
     "Gaming_1": "Gaming_1",
     "School_Class_1": "School_Class_1",
     "School_Class_2": "School_Class_2",
     "Gaming_2": "Gaming_2",
-    "Friend_DM": "Friend_DM",  # 1-on-1 chat
     "School_Class_3": "School_Class_3",
 }
 
@@ -44,8 +42,19 @@ CHAT_TYPE = {
     "Close_Friends_1": "friends",
     "Gaming_1": "friends_gaming",
     "Gaming_2": "friends_gaming",
-    "Friend_DM": "direct",
 }
+
+# coarser grouping used to compare kinds of chat. Every Instagram chat is "university"
+# (they are all university-era friendships). Independent of the timestamp-based phase.
+GROUP_TYPE = {
+    "School_Class_3": "school",
+    "School_Class_2": "school",
+    "School_Class_1": "school",
+    "Close_Friends_1": "close_friends",
+    "Gaming_1": "gaming_friends",
+    "Gaming_2": "gaming_friends",
+}
+INSTAGRAM_GROUP_TYPE = "university"
 
 LINE_RE = re.compile(
     r"^‎?\[(\d{1,2})\.(\d{1,2})\.(\d{4}), (\d{1,2}):(\d{2}):(\d{2})\] (.+?): (.*)$"
@@ -137,7 +146,7 @@ def parse_whatsapp() -> list[dict]:
 def build_dataframe(include_instagram: bool = True) -> pd.DataFrame:
     """Parse every source into one DataFrame.
 
-    Columns: timestamp, sender, chat_name, message_text, platform, era, chat_type,
+    Columns: timestamp, sender, chat_name, message_text, platform, era, chat_type, group_type,
     is_system / is_media / is_deleted / is_me, plus time features.
     `era` is a per-chat source label; the analysis assigns life phases from the timestamp.
     """
@@ -158,6 +167,8 @@ def build_dataframe(include_instagram: bool = True) -> pd.DataFrame:
         ig = df["platform"].eq("instagram")
         df.loc[ig, "timestamp"] = parse_instagram.to_local(df.loc[ig, "timestamp"])
     df["chat_type"] = df["chat_name"].map(chat_type)
+    df["group_type"] = df["chat_name"].map(GROUP_TYPE).where(df["platform"] == "whatsapp", INSTAGRAM_GROUP_TYPE)
+    assert df["group_type"].notna().all(), "every WhatsApp chat needs a GROUP_TYPE entry"
     owners = {OWNER}
     if include_instagram:
         owners |= parse_instagram.OWNER_NAMES
@@ -173,7 +184,7 @@ def build_dataframe(include_instagram: bool = True) -> pd.DataFrame:
     df["is_weekend"] = ts.dt.dayofweek >= 5
     df["n_chars"] = df["message_text"].str.len().where(~df["is_media"] & ~df["is_system"], 0)
     df["n_words"] = df["message_text"].str.split().str.len().where(~df["is_media"] & ~df["is_system"], 0)
-    lead = ["timestamp", "sender", "chat_name", "message_text", "platform", "era", "chat_type"]
+    lead = ["timestamp", "sender", "chat_name", "message_text", "platform", "era", "chat_type", "group_type"]
     df = df[lead + [c for c in df.columns if c not in lead]]
     return df.sort_values("timestamp", kind="stable").reset_index(drop=True)
 
