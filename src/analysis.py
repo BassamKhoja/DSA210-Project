@@ -34,8 +34,13 @@ PHASE_ORDER = ["Secondary school", "Summer gap", "University"]
 PHASE_COLORS = {"Secondary school": "#4C72B0", "Summer gap": "#BBBBBB", "University": "#DD8452"}
 PLATFORM_COLORS = {"whatsapp": "#25A35A", "instagram": "#C13584"}
 PLATFORM_NAMES = {"whatsapp": "WhatsApp", "instagram": "Instagram"}
-WA_CHATS = ["Spice_Girls", "EA_FC_F1_27", "Grade_12_B2", "Grade_11B1",
-            "Minecraft", "Friend_DM", "Grade_10b2"]
+WA_CHATS = ["Spice_Girls", "EA_FC_F1_27", "Grade_12_B2", "Grade_11B1", "Minecraft", "Grade_10b2"]
+# group_type is set by the parser (school / close friends / gaming friends / university = Instagram)
+GROUP_ORDER = ["school", "close_friends", "gaming_friends", "university"]
+GROUP_NAMES = {"school": "School classes", "close_friends": "Close friends",
+               "gaming_friends": "Gaming friends", "university": "University friends (Instagram)"}
+GROUP_COLORS = {"school": "#55A868", "close_friends": "#4C72B0", "gaming_friends": "#DD8452",
+                "university": PLATFORM_COLORS["instagram"]}
 
 sns.set_theme(style="whitegrid", context="notebook")
 plt.rcParams.update({"figure.dpi": 120, "savefig.bbox": "tight"})
@@ -112,11 +117,12 @@ def overview(df: pd.DataFrame) -> None:
 
 # --- 2. Monthly volume -------------------------------------------------------
 def monthly_volume(df: pd.DataFrame) -> pd.DataFrame:
-    # WhatsApp chats individually, Instagram as one band (11 extra bands would be unreadable;
-    # the per-platform split is in section 6)
-    band = df["chat_name"].where(df["platform"] == "whatsapp", "Instagram (11 chats)")
+    # WhatsApp chats individually, Instagram as one band (one band per Instagram chat would be
+    # unreadable; the per-platform split is in platform_comparison)
+    ig_band = f"Instagram ({df.loc[df['platform'] == 'instagram', 'chat_name'].nunique()} chats)"
+    band = df["chat_name"].where(df["platform"] == "whatsapp", ig_band)
     m = df.assign(band=band).groupby(["month", "band"]).size().unstack(fill_value=0)
-    m = m.reindex(columns=[c for c in WA_CHATS + ["Instagram (11 chats)"] if c in m.columns])
+    m = m.reindex(columns=[c for c in WA_CHATS + [ig_band] if c in m.columns])
     full = pd.period_range(m.index.min(), m.index.max(), freq="M")
     m = m.reindex(full, fill_value=0)
     x = m.index.to_timestamp()
@@ -259,6 +265,74 @@ def time_of_day(df: pd.DataFrame) -> None:
     say("**Weekday vs weekend (mean msgs on active days)**",
         f"- School: weekday {gs.get(False, np.nan):.1f}, weekend {gs.get(True, np.nan):.1f}",
         f"- University: weekday {gu.get(False, np.nan):.1f}, weekend {gu.get(True, np.nan):.1f}", "")
+
+
+# --- 4b. Group types -------------------------------------------------------------
+def group_types(df: pd.DataFrame) -> pd.DataFrame:
+    """Compare the four kinds of chat: volume over time, hour-of-day rhythm, my share."""
+    say("## Group types", "")
+    g = df.groupby("group_type")
+    t = g.agg(chats=("chat_name", "nunique"), messages=("message_text", "size"), mine=("is_me", "sum"),
+              senders=("sender", "nunique"), first=("timestamp", "min"), last=("timestamp", "max"))
+    t["my_share"] = t["mine"] / t["messages"]
+    by_phase = df.groupby(["group_type", "phase"], observed=False).size().unstack(fill_value=0)
+    t = t.join(by_phase[PHASE_ORDER].rename(columns=lambda c: f"msgs: {c.lower()}"))
+    t["late-night share (00–05)"] = g["hour"].apply(lambda h: (h < 6).mean())
+    t["busiest hour"] = g["hour"].agg(lambda h: h.value_counts().idxmax())
+    t = t.reindex(GROUP_ORDER)
+    out = t.copy()
+    out.index = [GROUP_NAMES[i] for i in out.index]
+    out["first"] = out["first"].dt.strftime("%Y-%m"); out["last"] = out["last"].dt.strftime("%Y-%m")
+    for c in ["my_share", "late-night share (00–05)"]:
+        out[c] = out[c].map("{:.1%}".format)
+    say("Per group type (all senders unless stated):", "", out.to_markdown(), "")
+
+    # my share of messages per group type, by phase (summer gap left out)
+    share = (df[df["phase"] != "Summer gap"].groupby(["group_type", "phase"], observed=True)["is_me"]
+             .agg(["mean", "size"]).unstack())
+    my_share = share["mean"].where(share["size"] >= 100).reindex(GROUP_ORDER)[["Secondary school", "University"]]
+    say("My share of messages by group type and phase:", "",
+        my_share.rename(index=GROUP_NAMES).map(lambda v: "–" if pd.isna(v) else f"{v:.1%}").to_markdown(), "")
+
+    # figure 11: monthly volume stacked by group type
+    m = df.groupby(["month", "group_type"]).size().unstack(fill_value=0).reindex(columns=GROUP_ORDER, fill_value=0)
+    full = pd.period_range(m.index.min(), m.index.max(), freq="M")
+    m = m.reindex(full, fill_value=0)
+    x = m.index.to_timestamp()
+    fig, ax = plt.subplots(figsize=(13, 5))
+    ax.stackplot(x, m.T.values, labels=[GROUP_NAMES[c] for c in m.columns],
+                 colors=[GROUP_COLORS[c] for c in m.columns], alpha=0.9)
+    mine = df[df["is_me"]].groupby("month").size().reindex(full, fill_value=0)
+    ax.plot(x, mine.values, color="black", lw=2, label="sent by me")
+    ax.set(title="Monthly messages by group type", ylabel="messages / month", xlabel="")
+    ax.margins(x=0)
+    shade_phases(ax)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=5, fontsize=9, frameon=False)
+    fig.savefig(FIG / "11_monthly_by_group_type.png")
+    plt.close(fig)
+
+    # figure 12: hour-of-day rhythm and my share, per group type
+    fig, axes = plt.subplots(1, 2, figsize=(15, 4.3), gridspec_kw={"width_ratios": [1.8, 1]})
+    for gt in GROUP_ORDER:
+        prof = df.loc[df["group_type"] == gt, "hour"].value_counts(normalize=True).reindex(range(24), fill_value=0)
+        axes[0].plot(prof.index, prof.values, marker="o", ms=3, lw=2, color=GROUP_COLORS[gt], label=GROUP_NAMES[gt])
+    axes[0].axvspan(-0.5, 5.5, color="#333", alpha=0.07)
+    axes[0].set(xticks=range(24), xlim=(-0.5, 23.5), xlabel="hour of day", ylabel="share of the group type's messages",
+                title="Hour-of-day profile (all senders)")
+    axes[0].yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+    axes[0].legend(fontsize=8)
+    xs = np.arange(len(GROUP_ORDER))
+    for off, ph in [(-0.2, "Secondary school"), (0.2, "University")]:
+        vals = my_share[ph].values
+        bars = axes[1].bar(xs + off, np.nan_to_num(vals), 0.4, color=PHASE_COLORS[ph], label=ph)
+        axes[1].bar_label(bars, labels=["" if pd.isna(v) else f"{v:.0%}" for v in vals], fontsize=8, padding=2)
+    axes[1].set_xticks(xs, [GROUP_NAMES[g].replace(" (", "\n(") for g in GROUP_ORDER], fontsize=8)
+    axes[1].set(title="My share of the messages", ylabel="share sent by me")
+    axes[1].yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+    axes[1].legend(fontsize=8)
+    fig.savefig(FIG / "12_group_type_comparison.png")
+    plt.close(fig)
+    return t
 
 
 # --- 5. Volume per phase -------------------------------------------------------
@@ -424,6 +498,7 @@ def main() -> None:
     changepoint(df)
     phase_volume(df)
     time_of_day(df)
+    group_types(df)
     platform_comparison(df)
     (RES / "summary.md").write_text("# Results summary (auto-generated by src/analysis.py)\n\n" + "\n".join(report), encoding="utf-8")
     print(f"\nwrote {RES / 'summary.md'} and figures to {FIG}")
