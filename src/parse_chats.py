@@ -12,6 +12,7 @@ before anything is written, so no real names leave this script.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -24,36 +25,12 @@ OUT_DIR = ROOT / "data" / "processed"
 
 OWNER = "Bassam"  # the phone owner's display name in the exports
 
-# folder name in data/raw -> label used in the analysis
-CHAT_LABELS = {
-    "Close_Friends_1": "Close_Friends_1",
-    "Gaming_1": "Gaming_1",
-    "School_Class_1": "School_Class_1",
-    "School_Class_2": "School_Class_2",
-    "Gaming_2": "Gaming_2",
-    "School_Class_3": "School_Class_3",
-}
+# Which export folders to read, and the generic public label, chat type and group type of each.
+# Folder names are real chat titles, so the mapping lives in the git-ignored data/ folder.
+CONFIG = ROOT / "data" / "whatsapp_chats.json"
 
-# chat type is used to compare "school" groups with "friend" groups
-CHAT_TYPE = {
-    "School_Class_3": "school_class",
-    "School_Class_2": "school_class",
-    "School_Class_1": "school_class",
-    "Close_Friends_1": "friends",
-    "Gaming_1": "friends_gaming",
-    "Gaming_2": "friends_gaming",
-}
-
-# coarser grouping used to compare kinds of chat. Every Instagram chat is "university"
-# (they are all university-era friendships). Independent of the timestamp-based phase.
-GROUP_TYPE = {
-    "School_Class_3": "school",
-    "School_Class_2": "school",
-    "School_Class_1": "school",
-    "Close_Friends_1": "close_friends",
-    "Gaming_1": "gaming_friends",
-    "Gaming_2": "gaming_friends",
-}
+# group_type compares kinds of chat. WhatsApp chats get it from the config; every Instagram chat
+# is "university" (they are all university-era friendships). Independent of the timestamp-based phase.
 INSTAGRAM_GROUP_TYPE = "university"
 
 LINE_RE = re.compile(
@@ -77,7 +54,13 @@ def _clean(s: str) -> str:
     return s.replace("‎", "").replace(" ", " ").replace(" ", " ").strip()
 
 
-def parse_file(path: Path, chat: str) -> list[dict]:
+def load_config() -> dict:
+    if not CONFIG.exists():
+        raise FileNotFoundError(f"{CONFIG} not found; copy whatsapp_chats.example.json there and edit it")
+    return json.loads(CONFIG.read_text(encoding="utf-8"))["chats"]
+
+
+def parse_file(path: Path, chat: str, is_direct: bool = False) -> list[dict]:
     rows: list[dict] = []
     chat_title = None
     with path.open(encoding="utf-8", errors="replace") as fh:
@@ -98,7 +81,6 @@ def parse_file(path: Path, chat: str) -> list[dict]:
                 })
             elif rows:
                 rows[-1]["message_text"] += "\n" + line  # continuation of a multi-line message
-    is_direct = CHAT_TYPE.get(chat) == "direct"
     for r in rows:
         t = r["message_text"]
         hinted = r["_starts_lrm"] and any(h in t for h in SYSTEM_HINTS)
@@ -129,14 +111,14 @@ def pseudonymise(names: pd.Series, owner_names: set[str]) -> pd.Series:
     return names.map(mapping)
 
 
-def parse_whatsapp() -> list[dict]:
+def parse_whatsapp(cfg: dict) -> list[dict]:
     rows: list[dict] = []
-    for folder, label in CHAT_LABELS.items():
+    for folder, meta in cfg.items():
         f = RAW_DIR / folder / "_chat.txt"
         if not f.exists():
-            print(f"warning: missing {f}", file=sys.stderr)
+            print(f"warning: no export found for {meta['label']}", file=sys.stderr)
             continue
-        rows.extend(parse_file(f, label))
+        rows.extend(parse_file(f, meta["label"], meta["type"] == "direct"))
     for r in rows:
         r["platform"] = "whatsapp"
         r["era"] = "school_to_university"  # these chats span the whole transition
@@ -150,8 +132,10 @@ def build_dataframe(include_instagram: bool = True) -> pd.DataFrame:
     is_system / is_media / is_deleted / is_me, plus time features.
     `era` is a per-chat source label; the analysis assigns life phases from the timestamp.
     """
-    rows = parse_whatsapp()
-    chat_type = dict(CHAT_TYPE)
+    cfg = load_config()
+    rows = parse_whatsapp(cfg)
+    chat_type = {m["label"]: m["type"] for m in cfg.values()}
+    group_type = {m["label"]: m["group_type"] for m in cfg.values()}
     if include_instagram:
         import parse_instagram
 
@@ -167,8 +151,8 @@ def build_dataframe(include_instagram: bool = True) -> pd.DataFrame:
         ig = df["platform"].eq("instagram")
         df.loc[ig, "timestamp"] = parse_instagram.to_local(df.loc[ig, "timestamp"])
     df["chat_type"] = df["chat_name"].map(chat_type)
-    df["group_type"] = df["chat_name"].map(GROUP_TYPE).where(df["platform"] == "whatsapp", INSTAGRAM_GROUP_TYPE)
-    assert df["group_type"].notna().all(), "every WhatsApp chat needs a GROUP_TYPE entry"
+    df["group_type"] = df["chat_name"].map(group_type).where(df["platform"] == "whatsapp", INSTAGRAM_GROUP_TYPE)
+    assert df["group_type"].notna().all(), "every WhatsApp chat needs a group_type in the config"
     owners = {OWNER}
     if include_instagram:
         owners |= parse_instagram.OWNER_NAMES

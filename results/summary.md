@@ -2,28 +2,27 @@
 
 ## Dataset overview
 
-- Messages (excluding system notices): **363,894**
+- Messages (excluding system notices): **363,891**
 - Sent by me: **57,787** (15.9%)
 - Distinct pseudonymised senders: **128**
 - Period: **11 Dec 2022 → 30 Nov 2026**
 - Media / non-text messages: 10.4%, deleted: 0.2%
 
-| chat_name               | platform   | type           |   messages |   mine |   senders | first      | last       | my_share   |
-|:------------------------|:-----------|:---------------|-----------:|-------:|----------:|:-----------|:-----------|:-----------|
-| Close_Friends_1             | whatsapp   | friends        |     127084 |  15369 |        10 | 2022-12-11 | 2026-11-28 | 12.1%      |
-| Gaming_1             | whatsapp   | friends_gaming |      59599 |   6020 |         7 | 2024-04-07 | 2026-11-30 | 10.1%      |
-| School_Class_1             | whatsapp   | school_class   |      13384 |    512 |        40 | 2023-09-26 | 2026-11-28 | 3.8%       |
-| School_Class_2              | whatsapp   | school_class   |       7153 |   1355 |        28 | 2022-12-11 | 2026-11-04 | 18.9%      |
-| Gaming_2               | whatsapp   | friends_gaming |       2815 |    374 |         9 | 2024-05-01 | 2026-10-08 | 13.3%      |
-| School_Class_3              | whatsapp   | school_class   |          3 |      0 |         3 | 2026-08-25 | 2026-10-08 | 0.0%       |
-| IG_group_2              | instagram  | friends        |      82629 |  18464 |        12 | 2025-01-09 | 2026-09-23 | 22.3%      |
-| University_Group_2     | instagram  | friends        |      37419 |   6413 |        33 | 2024-09-12 | 2025-12-31 | 17.1%      |
-| IG_group_3              | instagram  | friends        |       9112 |   2006 |         5 | 2026-09-21 | 2026-11-30 | 22.0%      |
-| IG_group_4              | instagram  | friends        |       8571 |   1233 |        11 | 2024-11-03 | 2025-03-27 | 14.4%      |
-| IG_DM_2                 | instagram  | direct         |       5215 |   2622 |         2 | 2024-09-22 | 2026-11-30 | 50.3%      |
-| IG_group_5              | instagram  | friends        |       3860 |    755 |        11 | 2024-11-02 | 2025-01-15 | 19.6%      |
-| IG_DM_1                 | instagram  | direct         |       3810 |   2032 |         2 | 2024-09-03 | 2026-11-26 | 53.3%      |
-| IG_group_1              | instagram  | friends        |       2038 |    367 |        20 | 2025-03-25 | 2026-11-30 | 18.0%      |
+| chat_name          | platform   | type           |   messages |   mine |   senders | first      | last       | my_share   |
+|:-------------------|:-----------|:---------------|-----------:|-------:|----------:|:-----------|:-----------|:-----------|
+| Close_Friends_1    | whatsapp   | friends        |     127084 |  15369 |        10 | 2022-12-11 | 2026-11-28 | 12.1%      |
+| Gaming_1           | whatsapp   | friends_gaming |      59599 |   6020 |         7 | 2024-04-07 | 2026-11-30 | 10.1%      |
+| School_Class_1     | whatsapp   | school_class   |      13384 |    512 |        40 | 2023-09-26 | 2026-11-28 | 3.8%       |
+| School_Class_2     | whatsapp   | school_class   |       7153 |   1355 |        28 | 2022-12-11 | 2026-11-04 | 18.9%      |
+| Gaming_2           | whatsapp   | friends_gaming |       2815 |    374 |         9 | 2024-05-01 | 2026-10-08 | 13.3%      |
+| University_Group_1 | instagram  | friends        |      82629 |  18464 |        12 | 2025-01-09 | 2026-09-23 | 22.3%      |
+| University_Group_2 | instagram  | friends        |      37419 |   6413 |        33 | 2024-09-12 | 2025-12-31 | 17.1%      |
+| University_Group_3 | instagram  | friends        |       9112 |   2006 |         5 | 2026-09-21 | 2026-11-30 | 22.0%      |
+| University_Group_4 | instagram  | friends        |       8571 |   1233 |        11 | 2024-11-03 | 2025-03-27 | 14.4%      |
+| University_DM_1    | instagram  | direct         |       5215 |   2622 |         2 | 2024-09-22 | 2026-11-30 | 50.3%      |
+| University_Group_5 | instagram  | friends        |       3860 |    755 |        11 | 2024-11-02 | 2025-01-15 | 19.6%      |
+| University_DM_2    | instagram  | direct         |       3810 |   2032 |         2 | 2024-09-03 | 2026-11-26 | 53.3%      |
+| University_Group_6 | instagram  | friends        |       2038 |    367 |        20 | 2025-03-25 | 2026-11-30 | 18.0%      |
 | University_Group_7 | instagram  | friends        |       1202 |    265 |         6 | 2024-10-30 | 2024-12-04 | 22.0%      |
 
 ## Data-driven transition point
@@ -45,22 +44,21 @@ Mann-Whitney U on messages/day: p=1.73e-31 (school mean 24.8/day, university mea
 
 Messages per chat by phase (all senders):
 
-| chat_name               |   Secondary school |   University |   University / school |
-|:------------------------|-------------------:|-------------:|----------------------:|
-| Close_Friends_1             |              83017 |        35587 |                  0.43 |
-| Gaming_1             |               5107 |        52201 |                 10.22 |
-| School_Class_1             |              13364 |            8 |                  0    |
-| School_Class_2              |               7151 |            2 |                  0    |
-| Gaming_2               |               1353 |            2 |                  0    |
-| School_Class_3              |                  0 |            3 |                nan    |
-| IG_group_2              |                  0 |        82629 |                nan    |
-| University_Group_2     |                  0 |        25731 |                nan    |
-| IG_group_3              |                  0 |         9112 |                nan    |
-| IG_group_4              |                  0 |         8571 |                nan    |
-| IG_DM_2                 |                  0 |         5215 |                nan    |
-| IG_group_5              |                  0 |         3860 |                nan    |
-| IG_DM_1                 |                  0 |         3693 |                nan    |
-| IG_group_1              |                  0 |         2038 |                nan    |
+| chat_name          |   Secondary school |   University |   University / school |
+|:-------------------|-------------------:|-------------:|----------------------:|
+| Close_Friends_1    |              83017 |        35587 |                  0.43 |
+| Gaming_1           |               5107 |        52201 |                 10.22 |
+| School_Class_1     |              13364 |            8 |                  0    |
+| School_Class_2     |               7151 |            2 |                  0    |
+| Gaming_2           |               1353 |            2 |                  0    |
+| University_Group_1 |                  0 |        82629 |                nan    |
+| University_Group_2 |                  0 |        25731 |                nan    |
+| University_Group_3 |                  0 |         9112 |                nan    |
+| University_Group_4 |                  0 |         8571 |                nan    |
+| University_DM_1    |                  0 |         5215 |                nan    |
+| University_Group_5 |                  0 |         3860 |                nan    |
+| University_DM_2    |                  0 |         3693 |                nan    |
+| University_Group_6 |                  0 |         2038 |                nan    |
 | University_Group_7 |                  0 |         1202 |                nan    |
 
 Words per text message: school median 4 (mean 5.98), university median 3 (mean 4.27); Mann-Whitney p=4.14e-09.
@@ -96,7 +94,7 @@ Per group type (all senders unless stated):
 
 |                                |   chats |   messages |   mine |   senders | first   | last    | my_share   |   msgs: secondary school |   msgs: summer gap |   msgs: university | late-night share (00–05)   |   busiest hour |
 |:-------------------------------|--------:|-----------:|-------:|----------:|:--------|:--------|:-----------|-------------------------:|-------------------:|-------------------:|:---------------------------|---------------:|
-| School classes                 |       3 |      20540 |   1867 |        58 | 2022-12 | 2026-11 | 9.1%       |                    20515 |                 12 |                 13 | 9.9%                       |             21 |
+| School classes                 |       2 |      20537 |   1867 |        58 | 2022-12 | 2026-11 | 9.1%       |                    20515 |                 12 |                 10 | 9.9%                       |             21 |
 | Close friends                  |       1 |     127084 |  15369 |        10 | 2022-12 | 2026-11 | 12.1%      |                    83017 |               8480 |              35587 | 6.2%                       |             19 |
 | Gaming friends                 |       2 |      62414 |   6394 |        13 | 2024-04 | 2026-11 | 10.2%      |                     6460 |               3751 |              52203 | 11.2%                      |             22 |
 | University friends (Instagram) |       9 |     153856 |  34157 |        53 | 2024-09 | 2026-11 | 22.2%      |                        0 |              11805 |             142051 | 19.8%                      |             23 |
@@ -118,9 +116,9 @@ Total messages by platform (senders are counted per platform; the same person on
 
 | platform   |   chats |   messages |   sent_by_me |   senders | first      | last       |
 |:-----------|--------:|-----------:|-------------:|----------:|:-----------|:-----------|
-| whatsapp   |       6 |     210038 |        23630 |        78 | 2022-12-11 | 2026-11-30 |
+| whatsapp   |       5 |     210035 |        23630 |        78 | 2022-12-11 | 2026-11-30 |
 | instagram  |       9 |     153856 |        34157 |        53 | 2024-09-03 | 2026-11-30 |
-| total      |      15 |     363894 |        57787 |       128 | 2022-12-11 | 2026-11-30 |
+| total      |      14 |     363891 |        57787 |       128 | 2022-12-11 | 2026-11-30 |
 
 Messages by phase and platform (all senders):
 
@@ -128,7 +126,7 @@ Messages by phase and platform (all senders):
 |:-----------------|------------:|-----------:|
 | Secondary school |           0 |     109992 |
 | Summer gap       |       11805 |      12243 |
-| University       |      142051 |      87803 |
+| University       |      142051 |      87800 |
 
 **Does adding Instagram change the university picture?** (my own messages)
 

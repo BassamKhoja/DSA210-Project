@@ -25,7 +25,7 @@ RES = ROOT / "results"
 
 # --- Life phases ------------------------------------------------------------
 # Edit these if your real dates differ; every chart and test uses them.
-GRADUATION = pd.Timestamp("2024-06-14")   # graduation day: last day of secondary school (Grade 12)
+GRADUATION = pd.Timestamp("2024-06-14")   # graduation day: last day of secondary school
 UNI_START = pd.Timestamp("2024-09-19")    # first day of university
 SCHOOL_END = GRADUATION.normalize() + pd.DateOffset(days=1)  # exclusive bound
 LAST_FULL_MONTH = pd.Period("2026-11", "M")  # exports taken early Dec 2026 -> drop partial month
@@ -34,7 +34,7 @@ PHASE_ORDER = ["Secondary school", "Summer gap", "University"]
 PHASE_COLORS = {"Secondary school": "#4C72B0", "Summer gap": "#BBBBBB", "University": "#DD8452"}
 PLATFORM_COLORS = {"whatsapp": "#25A35A", "instagram": "#C13584"}
 PLATFORM_NAMES = {"whatsapp": "WhatsApp", "instagram": "Instagram"}
-WA_CHATS = ["Close_Friends_1", "Gaming_1", "School_Class_1", "School_Class_2", "Gaming_2", "School_Class_3"]
+WA_CHATS = ["Close_Friends_1", "Gaming_1", "School_Class_1", "School_Class_2", "Gaming_2"]  # by volume
 # group_type is set by the parser (school / close friends / gaming friends / university = Instagram)
 GROUP_ORDER = ["school", "close_friends", "gaming_friends", "university"]
 GROUP_NAMES = {"school": "School classes", "close_friends": "Close friends",
