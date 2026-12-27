@@ -130,7 +130,7 @@ Messages by phase and platform (all senders):
 | Summer gap       |       11805 |      12479 |
 | University       |      142051 |      87931 |
 
-**Does adding Instagram change the university picture?** (my own messages)
+**Where my messages went: WhatsApp only vs WhatsApp + Instagram** (my own messages)
 
 |                                       | WhatsApp only   | WhatsApp + Instagram   |
 |:--------------------------------------|:----------------|:-----------------------|

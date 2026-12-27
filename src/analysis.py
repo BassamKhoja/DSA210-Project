@@ -441,7 +441,7 @@ def platform_comparison(df: pd.DataFrame) -> None:
     fig.savefig(FIG / "09_total_by_platform.png")
     plt.close(fig)
 
-    # (c) does Instagram change the university picture?
+    # (c) where my messages went: WhatsApp only vs both platforms
     m_wa, m_all = phase_metrics(wa), phase_metrics(df)
     comp = pd.DataFrame({"WhatsApp only": m_wa, "WhatsApp + Instagram": m_all})
 
@@ -451,7 +451,7 @@ def platform_comparison(df: pd.DataFrame) -> None:
         return f"{v:+.0%}" if "change" in name else (f"{v:.1%}" if "share" in name or "days" in name else f"{v:.1f}")
     comp_fmt = comp.apply(lambda col: [fmt(i, v) for i, v in col.items()])
     comp_fmt.index = comp.index
-    say("**Does adding Instagram change the university picture?** (my own messages)", "", comp_fmt.to_markdown(), "")
+    say("**Where my messages went: WhatsApp only vs WhatsApp + Instagram** (my own messages)", "", comp_fmt.to_markdown(), "")
 
     me_u = df[df["is_me"] & (df["phase"] == "University")]
     me_u_wa = me_u[me_u["platform"] == "whatsapp"]
@@ -472,7 +472,7 @@ def platform_comparison(df: pd.DataFrame) -> None:
                 title="University phase: when I text")
     axes[1].yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
     axes[1].legend()
-    fig.suptitle("Does adding Instagram change the university picture?", fontsize=13, y=1.02)
+    fig.suptitle("Where my messages went: WhatsApp only vs WhatsApp + Instagram", fontsize=13, y=1.02)
     fig.savefig(FIG / "08_university_with_instagram.png")
     plt.close(fig)
 

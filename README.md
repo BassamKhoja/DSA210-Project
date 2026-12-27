@@ -13,21 +13,24 @@ The question:
 
 > **How did moving from secondary school to university change *when* and *how much* I talk to people, and *with which group*?**
 
+At school my friends were on WhatsApp. At university my friend groups are on Instagram (and on Snapchat, which is not in the data). So each phase is measured on the platform where my social life was at the time. The platform follows the people, and that move is part of the story.
+
 📓 **Step-by-step walkthrough:** [`analysis_walkthrough.ipynb`](analysis_walkthrough.ipynb) covers parsing, monthly volume, change-point detection, the hypothesis tests, the group-type comparison, the platform comparison and the script mix, with an explanation of each step.
 
 ## TL;DR
 
 | | Secondary school | University | |
 |---|---:|---:|---|
-| Messages I send per day, **WhatsApp only** | 28.1 | 9.7 | −65% |
-| Messages I send per day, **WhatsApp + Instagram** | **28.1** | **49.9** | **+78%**, p ≈ 2·10⁻²² |
-| Share of my university messages sent to university friends (Instagram) | | 80.5% | |
+| **Messages I send per day**, across the platform where my friends were (WhatsApp + Instagram) | **28.1** | **49.9** | **+78%**, p ≈ 2·10⁻²² |
+| Where my messages went: per day on WhatsApp | 28.1 | 9.7 | −65%: my university friend groups are on Instagram |
+| Where my messages went: share sent to university friends (Instagram) | | 80.5% | |
 | My messages sent 00:00–05:59 | 6.8% | **20.5%** | ×3.0 |
 | My messages sent 06:00–11:59 | 13.3% | **8.0%** | mornings shrink |
 | Messages in the two school class groups (all senders) | 20,515 | 10 | the class groups went silent |
 | Messages in the 1-on-1 chat with a school friend (both of us) | 3,964 | 131 | faded, but continued until June 2025 |
 
-- **WhatsApp alone understates my university messaging, because my new university friend groups are on Instagram.** Looking only at WhatsApp, my messaging seems to fall by more than half. Counting the Instagram groups too, I send *78% more* messages a day than at school. About 80% of what I send at university goes through Instagram.
+- **I message more at university.** My messaging across the platform where my friends were goes from 28.1 to 49.9 messages a day, *78% more* than at school.
+- **The conversations moved apps with the people.** WhatsApp carries all of my school-phase messages in this data, but only about a fifth of my university ones, and none to my university friend groups, because those are on Instagram. About 80% of what I send at university goes there.
 - **I text much later.** A fifth of my university messages are sent between midnight and 6 a.m., compared with 7% at school. Midnight and 1 a.m. are now nearly as busy as the busiest afternoon hour.
 - **My social circle moved.** At school, 64% of my messages went to my close friends and 24% to school chats. At university, the school class groups are silent, the 1-on-1 chat with a school friend has faded, the gaming group (started April 2024) has become one of my main chats, and the university friend groups on Instagram carry most of the volume. The gaming and university groups are also the late-night ones.
 
@@ -112,7 +115,7 @@ I took the mean number of messages *I* send per day in each month (log scale) an
 ![Change-point](figures/03_changepoint.png)
 
 - **With both platforms, the change-point is in April 2024**, five months *before* university, and it is a *rise*: 24.4 → 49.3 messages/day. April 2024 is when the `Gaming_1` group starts on WhatsApp. Volume then climbs with the new Instagram groups and peaks in my first university month, Oct 2024 (137 messages/day). So the biggest single shift in my volume comes from a new friend group, not from the calendar date of the transition.
-- **WhatsApp alone puts the change-point in October 2024, as a *drop*.** Section 7 shows why: from then on, most of my messages go to the new Instagram groups.
+- **On WhatsApp alone, the change-point is October 2024, and it is a *drop*.** That is when my conversations move to the new Instagram groups (section 7).
 
 ## 4. Time of day
 
@@ -136,7 +139,7 @@ All tests use only messages **I** sent, from both platforms, and compare seconda
 |---|---|---|---|
 | H1 | The time-of-day distribution of my messages changed | χ² independence, phase × 4 time bins | χ² = 1,789, p < 10⁻³⁰⁰, Cramér's V = 0.18 → **supported** (small-to-moderate effect) |
 | H2 | I text *later* at university | One-sided Mann-Whitney U on "owl hour" (00–05 counted as 24–29) | mean 17.2 → 18.5, p ≈ 1·10⁻¹⁶⁴ → **supported** |
-| H3 | My daily message volume differs | Mann-Whitney U on messages/day (incl. zero days) | 28.1 → 49.9 per day, p ≈ 2·10⁻²² → **supported**, but the direction depends on including Instagram (section 7) |
+| H3 | My daily message volume differs | Mann-Whitney U on messages/day (incl. zero days) | 28.1 → 49.9 per day, p ≈ 2·10⁻²² → **supported**. The comparison is across platforms because my friend groups moved apps (section 7) |
 | — | My messages got shorter | Mann-Whitney U on words/message | median 4 → 3, mean 5.8 → 4.3, p ≈ 1·10⁻⁷ → **supported** (small effect) |
 
 The full auto-generated output is in [`results/summary.md`](results/summary.md).
@@ -178,7 +181,9 @@ Message counts and hour figures include all senders. The busiest hour is the hou
   - Gaming friends: 29.8% → 7.0%. In spring 2024 the gaming group was small and I wrote a large part of it; at university it is much busier and I write a smaller share.
   - University friends: 22.7%, about twice my share in the close-friends group. This is partly because two of the nine Instagram chats are 1-on-1 conversations, where I write about half the messages. The Instagram group chats alone range from 14% to 22%.
 
-## 7. WhatsApp vs Instagram
+## 7. Where the conversations live: WhatsApp at school, Instagram at university
+
+My school friends were on WhatsApp, and my university friend groups are on Instagram. This section shows when the conversations moved and how my messages are split between the two apps.
 
 ### Volume over time
 
@@ -192,7 +197,7 @@ None of the Instagram chats has messages before 3 Sep 2024. When university star
 
 WhatsApp has more messages overall (214,366 vs 153,856), mostly from other people in the large school-era groups. Instagram holds **more of mine** (34,157 vs 25,584), even though it only covers the university years.
 
-### Does adding Instagram change the university picture?
+### Where my messages went
 
 ![University with Instagram](figures/08_university_with_instagram.png)
 
@@ -206,12 +211,11 @@ WhatsApp has more messages overall (214,366 vs 153,856), mostly from other peopl
 | morning share (06–11) – university | 6.0% | 8.0% |
 | detected change-point | Oct 2024 (drop) | Apr 2024 (rise) |
 
-**Yes, for volume. The timing story holds either way.**
+- **The main comparison is the right-hand column.** Across the platform where my friends were, I send *78% more* messages a day at university than at school, and I send something on almost every day.
+- **The WhatsApp column shows where my messages went.** WhatsApp carries all of my school-phase messages in this data. At university it carries 9.7 of my 49.9 messages a day, about a fifth, and these go almost entirely to my close friends and gaming friends. The October 2024 drop on WhatsApp marks the move to Instagram, where my new friendships are.
+- **I text later at university on both platforms together and on WhatsApp alone,** and mornings empty out in both. The late-night share is 20.5% across both platforms and 12.7% on WhatsApp alone, so the conversations on Instagram are the later ones. After the time-zone conversion, the hour profiles of the two platforms correlate at r = 0.83 in the university phase, so the late-night shift isn't produced by one platform alone.
 
-- **Volume reverses.** WhatsApp alone says I talk to people *less than half* as much at university. That understates my messaging, because my new university friend groups are on Instagram. Counting them, I send *78% more* messages a day than at school, on almost every day. The October 2024 "drop" in the WhatsApp-only analysis reflects where my new friendships happen, not me going quiet.
-- **Timing gets stronger.** Both views agree that I text later at university and that mornings empty out. Instagram makes the late-night shift bigger: 20.5% of my messages after midnight, against 12.7% on WhatsApp alone. After the time-zone conversion, the hour profiles of the two platforms correlate at r = 0.83 in the university phase, so the late-night shift isn't produced by one platform alone.
-
-The lesson for the project: **a single platform can give a misleading picture of someone's social life**, because new social circles can form on a different app.
+**The platform follows the people.** Going to university gave me new friend groups, those groups use a different app, and most of my messaging moved there with them.
 
 ## 8. Language / script mix
 
@@ -234,6 +238,9 @@ The full table is in [`results/language_summary.md`](results/language_summary.md
 
 ## Limitations
 
+- **Instagram during school is missing.** I used Instagram only a little during school, and none of that is in the data: I only included university chats, and they start in September 2024. The school numbers are therefore slightly low.
+- **Snapchat is missing.** My university friend groups also use Snapchat, which is not in the data. The university numbers are therefore a lower bound on how much I message.
+- **The Instagram chats were chosen by hand.** I picked my university friend groups and two 1-on-1 chats, so they are not my whole inbox.
 - **Time-zone conversion.** The Pacific → Istanbul conversion is inferred from the data (r = −0.32 → 0.83) and from the export's other timestamps, not stated by Instagram. After the conversion, the best alignment is a further 1-hour shift (r = 0.86). That could be a real difference in how I use the two apps, or a small residual offset.
 - **Group type and platform overlap.** "University friends" are exactly the Instagram chats, and every other group type is on WhatsApp. Differences between the university type and the others mix *who* the group is with *which app* it uses.
 - **Pseudonyms across platforms.** The same friend usually has different display names on WhatsApp and Instagram (often Latin vs Arabic script), so one person can get two pseudonyms. "128 distinct senders" overcounts people.
