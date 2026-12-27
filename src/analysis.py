@@ -34,10 +34,10 @@ PHASE_ORDER = ["Secondary school", "Summer gap", "University"]
 PHASE_COLORS = {"Secondary school": "#4C72B0", "Summer gap": "#BBBBBB", "University": "#DD8452"}
 PLATFORM_COLORS = {"whatsapp": "#25A35A", "instagram": "#C13584"}
 PLATFORM_NAMES = {"whatsapp": "WhatsApp", "instagram": "Instagram"}
-WA_CHATS = ["Close_Friends_1", "Gaming_1", "School_Class_1", "School_Class_2", "Gaming_2"]  # by volume
+WA_CHATS = ["Close_Friends_1", "Gaming_1", "School_Class_1", "School_Class_2", "School_DM_1", "Gaming_2"]  # by volume
 # group_type is set by the parser (school / close friends / gaming friends / university = Instagram)
 GROUP_ORDER = ["school", "close_friends", "gaming_friends", "university"]
-GROUP_NAMES = {"school": "School classes", "close_friends": "Close friends",
+GROUP_NAMES = {"school": "School chats", "close_friends": "Close friends",
                "gaming_friends": "Gaming friends", "university": "University friends (Instagram)"}
 GROUP_COLORS = {"school": "#55A868", "close_friends": "#4C72B0", "gaming_friends": "#DD8452",
                 "university": PLATFORM_COLORS["instagram"]}

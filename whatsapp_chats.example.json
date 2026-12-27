@@ -2,6 +2,7 @@
   "_comment": "Copy to data/whatsapp_chats.json (git-ignored). Keys are folder names in data/raw/, each holding one _chat.txt. 'label' is the generic name used in all public output; 'type' is school_class, friends, friends_gaming or direct; 'group_type' is school, close_friends or gaming_friends. All keys below are placeholders.",
   "chats": {
     "example_class_folder":   {"label": "School_Class_1",  "type": "school_class",   "group_type": "school"},
+    "example_dm_folder":      {"label": "School_DM_1",     "type": "direct",         "group_type": "school"},
     "example_friends_folder": {"label": "Close_Friends_1", "type": "friends",        "group_type": "close_friends"},
     "example_gaming_folder":  {"label": "Gaming_1",        "type": "friends_gaming", "group_type": "gaming_friends"}
   }

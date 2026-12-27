@@ -26,7 +26,7 @@ CONFIG = ROOT / "data" / "instagram_chats.json"
 OWNER_NAMES = {"بسام"}  # my Instagram display name (the only sender present in every chat)
 
 # The HTML export writes times in US Pacific time, not in my local time. Evidence (see README):
-# read as-is, my Instagram hour profile is anti-correlated with WhatsApp's (r = -0.31); read as
+# read as-is, my Instagram hour profile is anti-correlated with WhatsApp's (r = -0.32); read as
 # Pacific and converted to Istanbul it matches closely. WhatsApp timestamps are already phone-local.
 SOURCE_TZ = "America/Los_Angeles"
 LOCAL_TZ = "Europe/Istanbul"  # where I lived during university (UTC+3, no daylight saving)

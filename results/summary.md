@@ -2,8 +2,8 @@
 
 ## Dataset overview
 
-- Messages (excluding system notices): **363,891**
-- Sent by me: **57,787** (15.9%)
+- Messages (excluding system notices): **368,222**
+- Sent by me: **59,741** (16.2%)
 - Distinct pseudonymised senders: **128**
 - Period: **11 Dec 2022 → 30 Nov 2026**
 - Media / non-text messages: 10.4%, deleted: 0.2%
@@ -14,6 +14,7 @@
 | Gaming_1           | whatsapp   | friends_gaming |      59599 |   6020 |         7 | 2024-04-07 | 2026-11-30 | 10.1%      |
 | School_Class_1     | whatsapp   | school_class   |      13384 |    512 |        40 | 2023-09-26 | 2026-11-28 | 3.8%       |
 | School_Class_2     | whatsapp   | school_class   |       7153 |   1355 |        28 | 2022-12-11 | 2026-11-04 | 18.9%      |
+| School_DM_1        | whatsapp   | direct         |       4331 |   1954 |         2 | 2022-12-14 | 2025-06-17 | 45.1%      |
 | Gaming_2           | whatsapp   | friends_gaming |       2815 |    374 |         9 | 2024-05-01 | 2026-10-08 | 13.3%      |
 | University_Group_1 | instagram  | friends        |      82629 |  18464 |        12 | 2025-01-09 | 2026-09-23 | 22.3%      |
 | University_Group_2 | instagram  | friends        |      37419 |   6413 |        33 | 2024-09-12 | 2025-12-31 | 17.1%      |
@@ -28,19 +29,19 @@
 ## Data-driven transition point
 
 Least-squares change-point on log(mean daily messages I send, per month): **April 2024**.
-- Before: 21.4 msgs/day · After: 48.8 msgs/day (+128%)
+- Before: 24.4 msgs/day · After: 49.3 msgs/day (+102%)
 - Calendar: graduation 14 Jun 2024, university start 19 Sep 2024 → detected change-point is -171 days from university start (monthly resolution).
 
 ## Volume by phase
 
 | phase            |   days |   mean |   median |   active_day_share |
 |:-----------------|-------:|-------:|---------:|-------------------:|
-| Secondary school |    552 |  24.81 |     13   |               0.89 |
-| Summer gap       |     96 |  42.23 |     16.5 |               0.93 |
-| University       |    803 |  49.86 |     33   |               0.96 |
+| Secondary school |    552 |  28.08 |     16   |               0.91 |
+| Summer gap       |     96 |  43.34 |     19.5 |               0.94 |
+| University       |    803 |  49.91 |     33   |               0.97 |
 
 **H3 – my daily messaging volume differs between school and university.**
-Mann-Whitney U on messages/day: p=1.73e-31 (school mean 24.8/day, university mean 49.9/day).
+Mann-Whitney U on messages/day: p=1.61e-22 (school mean 28.1/day, university mean 49.9/day).
 
 Messages per chat by phase (all senders):
 
@@ -50,6 +51,7 @@ Messages per chat by phase (all senders):
 | Gaming_1           |               5107 |        52201 |                 10.22 |
 | School_Class_1     |              13364 |            8 |                  0    |
 | School_Class_2     |               7151 |            2 |                  0    |
+| School_DM_1        |               3964 |          131 |                  0.03 |
 | Gaming_2           |               1353 |            2 |                  0    |
 | University_Group_1 |                  0 |        82629 |                nan    |
 | University_Group_2 |                  0 |        25731 |                nan    |
@@ -61,32 +63,32 @@ Messages per chat by phase (all senders):
 | University_Group_6 |                  0 |         2038 |                nan    |
 | University_Group_7 |                  0 |         1202 |                nan    |
 
-Words per text message: school median 4 (mean 5.98), university median 3 (mean 4.27); Mann-Whitney p=4.14e-09.
+Words per text message: school median 4 (mean 5.77), university median 3 (mean 4.28); Mann-Whitney p=1.21e-07.
 
 Hourly share of my messages (%):
 
 | phase            |   0 |   1 |   2 |   3 |   4 |   5 |   6 |   7 |   8 |   9 |   10 |   11 |   12 |   13 |   14 |   15 |   16 |   17 |   18 |   19 |   20 |   21 |   22 |   23 |
 |:-----------------|----:|----:|----:|----:|----:|----:|----:|----:|----:|----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|
-| Secondary school | 3.7 | 1.8 | 0.5 | 0.2 | 0   | 0.1 |   0 | 0.6 | 2.1 | 2.5 |  3.4 |    5 |  4.7 |  6   |  4.6 |  7   |  8.7 |  6.2 |  5.7 |  9.8 |  7.8 |  7.2 |  8   |  4.7 |
-| University       | 6.8 | 6.8 | 5.1 | 1.1 | 0.5 | 0.2 |   0 | 0.1 | 0.5 | 1.1 |  2.4 |    4 |  5.2 |  7.4 |  6.7 |  6.5 |  5.7 |  5.2 |  4.7 |  4.5 |  4.6 |  6   |  7.7 |  7.3 |
+| Secondary school | 4   | 2.1 | 0.4 | 0.2 | 0   | 0.1 |   0 | 0.5 | 2.1 | 2.3 |  3.5 |  4.7 |  4.6 |  5.8 |  4.3 |  6.7 |  8.9 |  6.2 |  5.8 |  9.5 |  7.6 |  7.3 |  8   |  5.2 |
+| University       | 6.8 | 6.8 | 5.1 | 1.1 | 0.5 | 0.2 |   0 | 0.1 | 0.5 | 1.1 |  2.4 |  4   |  5.1 |  7.4 |  6.7 |  6.5 |  5.7 |  5.3 |  4.7 |  4.6 |  4.5 |  5.9 |  7.7 |  7.4 |
 
 ## Time-of-day results
 
 | phase            | night 00-05   | morning 06-11   | afternoon 12-17   | evening 18-23   |
 |:-----------------|:--------------|:----------------|:------------------|:----------------|
-| Secondary school | 6.2%          | 13.6%           | 37.1%             | 43.1%           |
-| University       | 20.5%         | 8.1%            | 36.7%             | 34.7%           |
+| Secondary school | 6.8%          | 13.3%           | 36.5%             | 43.4%           |
+| University       | 20.5%         | 8.0%            | 36.7%             | 34.8%           |
 
 **H1 – the distribution of my messages over the day changed after starting university.**
-χ² test of independence (phase × time-of-day bin): χ²=1,752.7, dof=3, p=< 1e-300, Cramér's V=0.181.
+χ² test of independence (phase × time-of-day bin): χ²=1,788.8, dof=3, p=< 1e-300, Cramér's V=0.179.
 
 **H2 – I text later at night at university** (hours 00–05 counted as 24–29, i.e. part of the previous evening).
-Median 'owl hour': school 17:00 vs university 19:00 (mean 17.10 vs 18.51). One-sided Mann-Whitney U: p=1.03e-177.
-Late-night share (00–05): school 6.2% vs university 20.5%.
+Median 'owl hour': school 18:00 vs university 19:00 (mean 17.22 vs 18.51). One-sided Mann-Whitney U: p=1.14e-164.
+Late-night share (00–05): school 6.8% vs university 20.5%.
 
 **Weekday vs weekend (mean msgs on active days)**
-- School: weekday 26.9, weekend 29.7
-- University: weekday 53.4, weekend 47.6
+- School: weekday 30.3, weekend 32.4
+- University: weekday 53.3, weekend 47.5
 
 ## Group types
 
@@ -94,7 +96,7 @@ Per group type (all senders unless stated):
 
 |                                |   chats |   messages |   mine |   senders | first   | last    | my_share   |   msgs: secondary school |   msgs: summer gap |   msgs: university | late-night share (00–05)   |   busiest hour |
 |:-------------------------------|--------:|-----------:|-------:|----------:|:--------|:--------|:-----------|-------------------------:|-------------------:|-------------------:|:---------------------------|---------------:|
-| School classes                 |       2 |      20537 |   1867 |        58 | 2022-12 | 2026-11 | 9.1%       |                    20515 |                 12 |                 10 | 9.9%                       |             21 |
+| School chats                   |       3 |      24868 |   3821 |        58 | 2022-12 | 2026-11 | 15.4%      |                    24479 |                248 |                141 | 10.4%                      |             22 |
 | Close friends                  |       1 |     127084 |  15369 |        10 | 2022-12 | 2026-11 | 12.1%      |                    83017 |               8480 |              35587 | 6.2%                       |             19 |
 | Gaming friends                 |       2 |      62414 |   6394 |        13 | 2024-04 | 2026-11 | 10.2%      |                     6460 |               3751 |              52203 | 11.2%                      |             22 |
 | University friends (Instagram) |       9 |     153856 |  34157 |        53 | 2024-09 | 2026-11 | 22.2%      |                        0 |              11805 |             142051 | 19.8%                      |             23 |
@@ -103,42 +105,42 @@ My share of messages by group type and phase:
 
 | group_type                     | Secondary school   | University   |
 |:-------------------------------|:-------------------|:-------------|
-| School classes                 | 9.1%               | –            |
+| School chats                   | 15.0%              | 31.2%        |
 | Close friends                  | 11.9%              | 11.6%        |
 | Gaming friends                 | 29.8%              | 7.0%         |
 | University friends (Instagram) | –                  | 22.7%        |
 
 ## WhatsApp vs Instagram
 
-Instagram share of university-phase messages: 61.8% of all, 80.6% of mine.
+Instagram share of university-phase messages: 61.8% of all, 80.5% of mine.
 
 Total messages by platform (senders are counted per platform; the same person on both counts once in the total only if the display name matches):
 
 | platform   |   chats |   messages |   sent_by_me |   senders | first      | last       |
 |:-----------|--------:|-----------:|-------------:|----------:|:-----------|:-----------|
-| whatsapp   |       5 |     210035 |        23630 |        78 | 2022-12-11 | 2026-11-30 |
+| whatsapp   |       6 |     214366 |        25584 |        78 | 2022-12-11 | 2026-11-30 |
 | instagram  |       9 |     153856 |        34157 |        53 | 2024-09-03 | 2026-11-30 |
-| total      |      14 |     363891 |        57787 |       128 | 2022-12-11 | 2026-11-30 |
+| total      |      15 |     368222 |        59741 |       128 | 2022-12-11 | 2026-11-30 |
 
 Messages by phase and platform (all senders):
 
 | phase            |   instagram |   whatsapp |
 |:-----------------|------------:|-----------:|
-| Secondary school |           0 |     109992 |
-| Summer gap       |       11805 |      12243 |
-| University       |      142051 |      87800 |
+| Secondary school |           0 |     113956 |
+| Summer gap       |       11805 |      12479 |
+| University       |      142051 |      87931 |
 
 **Does adding Instagram change the university picture?** (my own messages)
 
 |                                       | WhatsApp only   | WhatsApp + Instagram   |
 |:--------------------------------------|:----------------|:-----------------------|
-| my msgs/day – school                  | 24.8            | 24.8                   |
+| my msgs/day – school                  | 28.1            | 28.1                   |
 | my msgs/day – university              | 9.7             | 49.9                   |
-| change school → university            | -61%            | +101%                  |
-| active days – university              | 57.7%           | 96.4%                  |
-| late-night share (00–05) – school     | 6.2%            | 6.2%                   |
-| late-night share (00–05) – university | 12.8%           | 20.5%                  |
-| morning share (06–11) – university    | 6.0%            | 8.1%                   |
+| change school → university            | -65%            | +78%                   |
+| active days – university              | 57.9%           | 96.6%                  |
+| late-night share (00–05) – school     | 6.8%            | 6.8%                   |
+| late-night share (00–05) – university | 12.7%           | 20.5%                  |
+| morning share (06–11) – university    | 6.0%            | 8.0%                   |
 | detected change-point                 | Oct 2024        | Apr 2024               |
 
 Clock check (university phase, my messages, Instagram converted Pacific → Istanbul): hour profiles of the two platforms correlate r=0.83 with no further shift; best alignment at -1 h (r=0.86).
