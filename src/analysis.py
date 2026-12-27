@@ -34,7 +34,8 @@ PHASE_ORDER = ["Secondary school", "Summer gap", "University"]
 PHASE_COLORS = {"Secondary school": "#4C72B0", "Summer gap": "#BBBBBB", "University": "#DD8452"}
 PLATFORM_COLORS = {"whatsapp": "#25A35A", "instagram": "#C13584"}
 PLATFORM_NAMES = {"whatsapp": "WhatsApp", "instagram": "Instagram"}
-WA_CHATS = ["Close_Friends_1", "Gaming_1", "School_Class_1", "School_Class_2", "School_DM_1", "Gaming_2"]  # by volume
+WA_CHATS = ["Close_Friends_1", "Gaming_1", "School_Class_1", "School_Class_2",
+            "School_DM_1", "School_DM_2", "Gaming_2", "School_DM_3"]  # by volume
 # group_type is set by the parser (school / close friends / gaming friends / university = Instagram)
 GROUP_ORDER = ["school", "close_friends", "gaming_friends", "university"]
 GROUP_NAMES = {"school": "School chats", "close_friends": "Close friends",
@@ -127,7 +128,9 @@ def monthly_volume(df: pd.DataFrame) -> pd.DataFrame:
     m = m.reindex(full, fill_value=0)
     x = m.index.to_timestamp()
 
-    colors = sns.color_palette("tab10", len(m.columns) - 1) + [PLATFORM_COLORS["instagram"]]
+    tab10 = sns.color_palette("tab10")
+    chat_colors = tab10[:6] + tab10[7:]  # skip pink: too close to the Instagram colour
+    colors = chat_colors[:len(m.columns) - 1] + [PLATFORM_COLORS["instagram"]]
     fig, ax = plt.subplots(figsize=(13, 5.5))
     ax.stackplot(x, m.T.values, labels=m.columns, alpha=0.9, colors=colors)
     mine = df[df["is_me"]].groupby("month").size().reindex(full, fill_value=0)

@@ -3,6 +3,8 @@
   "chats": {
     "example_class_folder":   {"label": "School_Class_1",  "type": "school_class",   "group_type": "school"},
     "example_dm_folder":      {"label": "School_DM_1",     "type": "direct",         "group_type": "school"},
+    "example_dm_folder_2":    {"label": "School_DM_2",     "type": "direct",         "group_type": "school"},
+    "example_dm_folder_3":    {"label": "School_DM_3",     "type": "direct",         "group_type": "school"},
     "example_friends_folder": {"label": "Close_Friends_1", "type": "friends",        "group_type": "close_friends"},
     "example_gaming_folder":  {"label": "Gaming_1",        "type": "friends_gaming", "group_type": "gaming_friends"}
   }

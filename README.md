@@ -1,10 +1,10 @@
-# From Classroom to Campus: 368k WhatsApp + Instagram Messages
+# From Classroom to Campus: 374k WhatsApp + Instagram Messages
 
 **DSA210 – Introduction to Data Science · Term Project · Bassam Khoja**
 
-I exported 15 group and one-on-one chats from WhatsApp and Instagram: **368,222 messages**, Dec 2022 → Nov 2026, covering my last years of secondary school and my first years of university. Each chat belongs to one of four **group types**:
+I exported 17 group and one-on-one chats from WhatsApp and Instagram: **373,530 messages**, Dec 2022 → Nov 2026, covering my last years of secondary school and my first years of university. Each chat belongs to one of four **group types**:
 
-- **School chats:** two WhatsApp class groups (`School_Class_1`, `School_Class_2`) and one 1-on-1 chat with a school friend (`School_DM_1`)
+- **School chats:** two WhatsApp class groups (`School_Class_1`, `School_Class_2`) and three 1-on-1 chats with school friends (`School_DM_1`–`3`)
 - **Close friends:** one WhatsApp group (`Close_Friends_1`)
 - **Gaming friends:** two WhatsApp groups (`Gaming_1`, `Gaming_2`)
 - **University friends:** the 9 Instagram chats (`University_Group_1`–`7`, `University_DM_1`–`2`)
@@ -21,18 +21,18 @@ At school my friends were on WhatsApp. At university my friend groups are on Ins
 
 | | Secondary school | University | |
 |---|---:|---:|---|
-| **Messages I send per day**, across the platform where my friends were (WhatsApp + Instagram) | **28.1** | **49.9** | **+78%**, p ≈ 2·10⁻²² |
-| Where my messages went: per day on WhatsApp | 28.1 | 9.7 | −65%: my university friend groups are on Instagram |
+| **Messages I send per day**, across the platform where my friends were (WhatsApp + Instagram) | **32.8** | **49.9** | **+52%**, p ≈ 2·10⁻¹³ |
+| Where my messages went: per day on WhatsApp | 32.8 | 9.8 | −70%: my university friend groups are on Instagram |
 | Where my messages went: share sent to university friends (Instagram) | | 80.5% | |
-| My messages sent 00:00–05:59 | 6.8% | **20.5%** | ×3.0 |
-| My messages sent 06:00–11:59 | 13.3% | **8.0%** | mornings shrink |
+| My messages sent 00:00–05:59 | 7.3% | **20.5%** | ×2.8 |
+| My messages sent 06:00–11:59 | 12.1% | **8.0%** | mornings shrink |
 | Messages in the two school class groups (all senders) | 20,515 | 10 | the class groups went silent |
-| Messages in the 1-on-1 chat with a school friend (both of us) | 3,964 | 131 | faded, but continued until June 2025 |
+| Messages in the three 1-on-1 chats with school friends (both sides) | 9,172 | 161 | nearly stopped: one chat ended before graduation, two had a few later messages |
 
-- **I message more at university.** My messaging across the platform where my friends were goes from 28.1 to 49.9 messages a day, *78% more* than at school.
+- **I message more at university.** My messaging across the platform where my friends were goes from 32.8 to 49.9 messages a day, *52% more* than at school.
 - **The conversations moved apps with the people.** WhatsApp carries all of my school-phase messages in this data, but only about a fifth of my university ones, and none to my university friend groups, because those are on Instagram. About 80% of what I send at university goes there.
 - **I text much later.** A fifth of my university messages are sent between midnight and 6 a.m., compared with 7% at school. Midnight and 1 a.m. are now nearly as busy as the busiest afternoon hour.
-- **My social circle moved.** At school, 64% of my messages went to my close friends and 24% to school chats. At university, the school class groups are silent, the 1-on-1 chat with a school friend has faded, the gaming group (started April 2024) has become one of my main chats, and the university friend groups on Instagram carry most of the volume. The gaming and university groups are also the late-night ones.
+- **My social circle moved.** At school, 55% of my messages went to my close friends and 35% to school chats. At university, the school class groups are silent, the 1-on-1 chats with school friends have nearly stopped, the gaming group (started April 2024) has become one of my main chats, and the university friend groups on Instagram carry most of the volume. The gaming and university groups are also the late-night ones.
 
 > ℹ️ None of the 9 Instagram chats has messages before 3 Sep 2024, so the school-phase numbers are WhatsApp only.
 
@@ -44,15 +44,15 @@ The project uses **only my own WhatsApp and Instagram exports**: no external or 
 
 | group type | platform | chats | messages | sent by me | my share | period |
 |:--|:--|--:|--:|--:|--:|:--|
-| School chats ¹ | WhatsApp | 3 | 24,868 | 3,821 | 15.4% | Dec 2022 → Nov 2026 |
+| School chats ¹ | WhatsApp | 5 | 30,176 | 6,455 | 21.4% | Dec 2022 → Nov 2026 |
 | Close friends | WhatsApp | 1 | 127,084 | 15,369 | 12.1% | Dec 2022 → Nov 2026 |
 | Gaming friends | WhatsApp | 2 | 62,414 | 6,394 | 10.2% | Apr 2024 → Nov 2026 |
 | University friends | Instagram | 9 | 153,856 | 34,157 | 22.2% | Sep 2024 → Nov 2026 |
-| **Total** | | **15** | **368,222** | **59,741** | **16.2%** | |
+| **Total** | | **17** | **373,530** | **62,375** | **16.7%** | |
 
-By platform: WhatsApp has 6 chats, 214,366 messages and 25,584 of mine; Instagram has 9 chats, 153,856 messages and 34,157 of mine.
+By platform: WhatsApp has 8 chats, 219,674 messages and 28,218 of mine; Instagram has 9 chats, 153,856 messages and 34,157 of mine.
 
-¹ Two class groups (20,537 messages, 1,867 of mine) and one 1-on-1 chat (4,331 messages, 1,954 of mine). After graduation the class groups have only 22 messages in total: 12 in the summer gap and 10 at university. The 1-on-1 chat has 236 in the summer gap and 131 at university, and ends in June 2025.
+¹ Two class groups (20,537 messages, 1,867 of mine) and three 1-on-1 chats (9,639 messages, 4,588 of mine). After graduation the class groups have only 22 messages in total: 12 in the summer gap and 10 at university. The 1-on-1 chats have 306 in the summer gap and 161 at university. Their last messages are from June 2025 (`School_DM_1`), October 2026 (`School_DM_2`) and 7 June 2024, a week before graduation (`School_DM_3`).
 
 <details>
 <summary>Per-chat table</summary>
@@ -64,7 +64,9 @@ By platform: WhatsApp has 6 chats, 214,366 messages and 25,584 of mine; Instagra
 | School_Class_1 | WhatsApp | school | 13,384 | 512 | 2023-09 → 2026-11 |
 | School_Class_2 | WhatsApp | school | 7,153 | 1,355 | 2022-12 → 2026-11 |
 | School_DM_1 | WhatsApp | school (1-on-1) | 4,331 | 1,954 | 2022-12 → 2025-06 |
+| School_DM_2 | WhatsApp | school (1-on-1) | 3,158 | 1,522 | 2022-12 → 2026-10 |
 | Gaming_2 | WhatsApp | gaming friends | 2,815 | 374 | 2024-05 → 2026-10 |
+| School_DM_3 | WhatsApp | school (1-on-1) | 2,150 | 1,112 | 2022-12 → 2024-06 |
 | University_Group_1 | Instagram | university | 82,629 | 18,464 | 2025-01 → 2026-09 |
 | University_Group_2 | Instagram | university | 37,419 | 6,413 | 2024-09 → 2025-12 |
 | University_Group_3 | Instagram | university | 9,112 | 2,006 | 2026-09 → 2026-11 |
@@ -81,7 +83,7 @@ By platform: WhatsApp has 6 chats, 214,366 messages and 25,584 of mine; Instagra
 **Sources**
 - **WhatsApp:** *Export chat → Without media* (iOS format, `[d.mm.yyyy, hh:mm:ss] Sender: text`).
 - **Instagram:** *Download your information → Messages* (HTML format).
-- **Not counted as messages:** system lines such as "X liked a message", calls, people joining or leaving, and group renames (6,457 lines in total).
+- **Not counted as messages:** system lines such as "X liked a message", calls, people joining or leaving, and group renames (6,460 lines in total).
 
 **Instagram time zone.** Instagram's HTML export writes times in **US Pacific time**, not my local time. Read as-is, my Instagram hour-of-day profile is *anti*-correlated with my WhatsApp profile (r = −0.32): it showed me busy from 3 to 5 a.m. and almost silent from 6 to 9 p.m. I tested several source → destination time-zone pairs. Treating the times as UTC gives negative correlations for every plausible home zone. Treating them as America/Los_Angeles, with daylight saving, and converting to **Europe/Istanbul**, where I lived, gives **r = 0.83**. The parser does that conversion, so every result below uses local Istanbul time.
 
@@ -89,8 +91,10 @@ By platform: WhatsApp has 6 chats, 214,366 messages and 25,584 of mine; Instagra
 - **Senders** are pseudonymised (`me`, `P001`…) across both platforms before anything is saved.
 - **No real names or chat titles are published.** Every chat has a generic label made of its group type and a number (`School_Class_1`, `Gaming_1`, `University_DM_1`…), numbered from largest to smallest within the type.
 - **Which export folders to include,** and the label of each, are listed in two git-ignored configs. [`whatsapp_chats.example.json`](whatsapp_chats.example.json) and [`instagram_chats.example.json`](instagram_chats.example.json) show the format.
-- **One-on-one chats** (`School_DM_1`, `University_DM_1`, `University_DM_2`) are published only as aggregates (counts, shares, dates and hour-of-day profiles) under neutral labels.
+- **One-on-one chats** (`School_DM_1`–`3`, `University_DM_1`–`2`) are published only as aggregates (counts, shares, dates and hour-of-day profiles) under neutral labels.
 - **Only aggregate tables and charts** are published for every chat, never message text.
+
+**Consent and ethics.** I told the friends in my 1-on-1 chats and the members of the group chats about this project and they were fine with it. Senders are replaced with pseudonyms before anything is saved. No message text, names, chat titles or phone numbers are published, only aggregate counts, times and charts. The raw exports are kept private and are not in the repo. I analyse only metadata (when and how much, plus script type), not what anyone said. Anyone can ask me to remove a chat from the analysis, and I will.
 
 **Life phases** (set at the top of [`src/analysis.py`](src/analysis.py)):
 
@@ -104,17 +108,18 @@ Phases are assigned from each message's **timestamp**. The `group_type` column (
 
 ![Monthly volume by chat](figures/01_monthly_volume_by_chat.png)
 
-The school class groups (green and red) stop at graduation. The 1-on-1 chat with a school friend (`School_DM_1`, purple) mostly stops too, apart from 131 messages at university. `Close_Friends_1` (blue) dominates the school years. At university, most volume is split between the `Gaming_1` group (orange) and Instagram (pink).
+The school class groups (green and red) stop at graduation. The 1-on-1 chats with school friends (`School_DM_1`–`3`: purple, brown and olive) nearly stop too, with 161 messages at university. `Close_Friends_1` (blue) dominates the school years. At university, most volume is split between the `Gaming_1` group (orange) and Instagram (pink).
 
 ![School vs friend groups](figures/02_school_vs_friends_share.png)
 
-## 3. Change-point: April 2024, when the gaming group starts (not the university transition)
+## 3. Change-point: September 2024, when university starts (April 2024 is a close second)
 
 I took the mean number of messages *I* send per day in each month (log scale) and searched every possible split point for the one that minimises the squared error of a two-level model (a single change-point, the first step of binary segmentation).
 
 ![Change-point](figures/03_changepoint.png)
 
-- **With both platforms, the change-point is in April 2024**, five months *before* university, and it is a *rise*: 24.4 → 49.3 messages/day. April 2024 is when the `Gaming_1` group starts on WhatsApp. Volume then climbs with the new Instagram groups and peaks in my first university month, Oct 2024 (137 messages/day). So the biggest single shift in my volume comes from a new friend group, not from the calendar date of the transition.
+- **With both platforms, the change-point is in September 2024**, the month university starts, and it is a *rise*: 31.8 → 51.5 messages/day. That is when the university groups on Instagram begin. Volume peaks the month after, in Oct 2024 (137 messages/day).
+- **It is a close call.** A split in April 2024, when the `Gaming_1` group starts, fits almost as well (its error is about 1% larger). Without the 1-on-1 chats with school friends, April 2024 comes out first. So my volume rises in two steps, a new gaming group in spring and the university groups in autumn, and a method that looks for only one change has to pick between them. Even the best split leaves most of the month-to-month variation unexplained.
 - **On WhatsApp alone, the change-point is October 2024, and it is a *drop*.** That is when my conversations move to the new Instagram groups (section 7).
 
 ## 4. Time of day
@@ -123,7 +128,7 @@ I took the mean number of messages *I* send per day in each month (log scale) an
 
 | phase | 00–05 | 06–11 | 12–17 | 18–23 |
 |:--|--:|--:|--:|--:|
-| Secondary school | 6.8% | 13.3% | 36.5% | 43.4% |
+| Secondary school | 7.3% | 12.1% | 36.4% | 44.2% |
 | University | **20.5%** | **8.0%** | 36.7% | 34.8% |
 
 - **School:** activity peaks at 19:00 and 16:00 (after school).
@@ -137,22 +142,22 @@ All tests use only messages **I** sent, from both platforms, and compare seconda
 
 | # | Hypothesis | Test | Result |
 |---|---|---|---|
-| H1 | The time-of-day distribution of my messages changed | χ² independence, phase × 4 time bins | χ² = 1,789, p < 10⁻³⁰⁰, Cramér's V = 0.18 → **supported** (small-to-moderate effect) |
-| H2 | I text *later* at university | One-sided Mann-Whitney U on "owl hour" (00–05 counted as 24–29) | mean 17.2 → 18.5, p ≈ 1·10⁻¹⁶⁴ → **supported** |
-| H3 | My daily message volume differs | Mann-Whitney U on messages/day (incl. zero days) | 28.1 → 49.9 per day, p ≈ 2·10⁻²² → **supported**. The comparison is across platforms because my friend groups moved apps (section 7) |
-| — | My messages got shorter | Mann-Whitney U on words/message | median 4 → 3, mean 5.8 → 4.3, p ≈ 1·10⁻⁷ → **supported** (small effect) |
+| H1 | The time-of-day distribution of my messages changed | χ² independence, phase × 4 time bins | χ² = 1,845, p < 10⁻³⁰⁰, Cramér's V = 0.18 → **supported** (small-to-moderate effect) |
+| H2 | I text *later* at university | One-sided Mann-Whitney U on "owl hour" (00–05 counted as 24–29) | mean 17.4 → 18.5, p ≈ 4·10⁻¹⁴³ → **supported** |
+| H3 | My daily message volume differs | Mann-Whitney U on messages/day (incl. zero days) | 32.8 → 49.9 per day, p ≈ 2·10⁻¹³ → **supported**. The comparison is across platforms because my friend groups moved apps (section 7) |
+| — | My messages got shorter | Mann-Whitney U on words/message | median 3 → 3, mean 5.5 → 4.3, p ≈ 6·10⁻⁵ → **supported** (small effect) |
 
 The full auto-generated output is in [`results/summary.md`](results/summary.md).
 
 ## 6. Four group types
 
-The parser gives every chat a `group_type`: **school** (the class groups `School_Class_1`–`2` and the 1-on-1 chat `School_DM_1`), **close friends** (`Close_Friends_1`), **gaming friends** (`Gaming_1`–`2`) and **university** (all Instagram chats).
+The parser gives every chat a `group_type`: **school** (the class groups `School_Class_1`–`2` and the 1-on-1 chats `School_DM_1`–`3`), **close friends** (`Close_Friends_1`), **gaming friends** (`Gaming_1`–`2`) and **university** (all Instagram chats).
 
 | group type | chats | messages | school phase | summer gap | university phase | my share | 00–05 share | busiest hour |
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|
-| School chats | 3 | 24,868 | 24,479 | 248 | 141 | 15.4% | 10.4% | 22:00 |
+| School chats | 5 | 30,176 | 29,687 | 318 | 171 | 21.4% | 10.3% | 21:00 |
 | – class groups only | 2 | 20,537 | 20,515 | 12 | 10 | 9.1% | 9.9% | 21:00 |
-| – 1-on-1 chat only | 1 | 4,331 | 3,964 | 236 | 131 | 45.1% | 12.6% | 23:00 |
+| – 1-on-1 chats only | 3 | 9,639 | 9,172 | 306 | 161 | 47.6% | 11.1% | 21:00 |
 | Close friends | 1 | 127,084 | 83,017 | 8,480 | 35,587 | 12.1% | 6.2% | 19:00 |
 | Gaming friends | 2 | 62,414 | 6,460 | 3,751 | 52,203 | 10.2% | 11.2% | 22:00 |
 | University friends (Instagram) | 9 | 153,856 | 0 | 11,805 | 142,051 | 22.2% | 19.8% | 23:00 |
@@ -164,9 +169,13 @@ Message counts and hour figures include all senders. The busiest hour is the hou
 ![Monthly volume by group type](figures/11_monthly_by_group_type.png)
 
 - **School class groups** peak in Dec 2023 and go silent at graduation (20,515 → 10 messages).
-- **The 1-on-1 chat with a school friend** fades rather than stopping at graduation: 3,964 messages in the school phase, 236 in the summer gap and 131 at university, all in Feb and Jun 2025. The school group type as a whole goes from 24,479 to 141 messages.
-- **Close friends** carry the school years: 64% of *my* school-phase messages go to `Close_Friends_1`. The group stays active at university (35,587 messages) but becomes a smaller part of my week: 10% of my university messages.
-- **Gaming friends** start in April 2024 (the change-point in section 3), so they have only 2½ months of the school phase (6,460 messages) against 52,203 messages at university. At university they are busier than the close-friends group in 15 of 27 months, peaking in Mar 2026.
+- **The 1-on-1 chats with school friends** nearly stop as well: 9,172 messages in the school phase, 306 in the summer gap and 161 at university. The three differ:
+  - `School_DM_1`: 131 messages at university, in Feb and Jun 2025, and none after that.
+  - `School_DM_2`: 30 at university: 29 in Dec 2024 and Feb 2025, then a single message in Oct 2026.
+  - `School_DM_3`: ends on 7 Jun 2024, a week before graduation.
+- **The school group type as a whole** goes from 29,687 to 171 messages.
+- **Close friends** carry the school years: 55% of *my* school-phase messages go to `Close_Friends_1`. The group stays active at university (35,587 messages) but becomes a smaller part of my week: 10% of my university messages.
+- **Gaming friends** start in April 2024 (the close second in section 3), so they have only 2½ months of the school phase (6,460 messages) against 52,203 messages at university. At university they are busier than the close-friends group in 15 of 27 months, peaking in Mar 2026.
 - **University friends** arrive at full speed: their biggest month is the first one, Sep 2024 (17,407 messages). They account for 62% of all university-phase messages and about 80% of mine.
 
 ### Hour-of-day profile and my share
@@ -174,9 +183,9 @@ Message counts and hour figures include all senders. The busiest hour is the hou
 ![Group type comparison](figures/12_group_type_comparison.png)
 
 - **Close friends are the daytime group.** 38% of their messages fall between 08:00 and 15:59 and only 15% between 22:00 and 01:59. Their busiest hour is 19:00, and they quieten after 21:00.
-- **Gaming and university groups are the late-night groups.** About 30% of their messages fall between 22:00 and 01:59, and their busiest hours are 22:00 and 23:00. The university groups have the highest after-midnight share (19.8%). School chats also run late in the evening (busiest hour 22:00, 27% between 22:00 and 01:59), but only 10% of their messages come after midnight. So the late-night shift in section 4 is partly *who* I talk to at university, not only *when*.
+- **Gaming and university groups are the late-night groups.** About 30% of their messages fall between 22:00 and 01:59, and their busiest hours are 22:00 and 23:00. The university groups have the highest after-midnight share (19.8%). School chats also run late in the evening (busiest hour 21:00, 27% between 22:00 and 01:59), but only 10% of their messages come after midnight. So the late-night shift in section 4 is partly *who* I talk to at university, not only *when*.
 - **My share of the conversation** (right panel; phase cells with fewer than 100 messages are left out):
-  - School chats: 15.0% → 31.2%. In the class groups I mostly read (9.1%); in the 1-on-1 chat I write 45% of the messages. The rise at university only reflects that the 1-on-1 chat is nearly all that is left (131 of 141 messages).
+  - School chats: 21.1% → 31.6%. In the class groups I mostly read (9.1%); in the 1-on-1 chats I write 48% of the messages. The rise at university only reflects that the 1-on-1 chats are nearly all that is left (161 of 171 messages).
   - Close friends: 11.9% → 11.6%. The same at school and at university.
   - Gaming friends: 29.8% → 7.0%. In spring 2024 the gaming group was small and I wrote a large part of it; at university it is much busier and I write a smaller share.
   - University friends: 22.7%, about twice my share in the close-friends group. This is partly because two of the nine Instagram chats are 1-on-1 conversations, where I write about half the messages. The Instagram group chats alone range from 14% to 22%.
@@ -189,13 +198,13 @@ My school friends were on WhatsApp, and my university friend groups are on Insta
 
 ![Platform volume over time](figures/07_platform_volume_over_time.png)
 
-None of the Instagram chats has messages before 3 Sep 2024. When university starts, the new Instagram groups take off: my own Instagram messages go from 0 in August to ~2,900 in September and ~3,900 in October. Over the same months my WhatsApp messages fall from ~960 to ~350 and then keep falling. From then on, Instagram carries most of my messages in 24 of the 27 months; the exceptions are Mar, Apr and Jun 2025.
+None of the Instagram chats has messages before 3 Sep 2024. When university starts, the new Instagram groups take off: my own Instagram messages go from 0 in August to ~2,900 in September and ~3,900 in October. Over the same months my WhatsApp messages fall from ~980 to ~350 and then keep falling. From then on, Instagram carries most of my messages in 24 of the 27 months; the exceptions are Mar, Apr and Jun 2025.
 
 ### Total messages by platform
 
 ![Total by platform](figures/09_total_by_platform.png)
 
-WhatsApp has more messages overall (214,366 vs 153,856), mostly from other people in the large school-era groups. Instagram holds **more of mine** (34,157 vs 25,584), even though it only covers the university years.
+WhatsApp has more messages overall (219,674 vs 153,856), mostly from other people in the large school-era groups. Instagram holds **more of mine** (34,157 vs 28,218), even though it only covers the university years.
 
 ### Where my messages went
 
@@ -203,16 +212,16 @@ WhatsApp has more messages overall (214,366 vs 153,856), mostly from other peopl
 
 | my own messages | WhatsApp only | WhatsApp + Instagram |
 |:--|--:|--:|
-| msgs/day – school | 28.1 | 28.1 |
-| msgs/day – university | 9.7 | **49.9** |
-| change school → university | −65% | **+78%** |
+| msgs/day – school | 32.8 | 32.8 |
+| msgs/day – university | 9.8 | **49.9** |
+| change school → university | −70% | **+52%** |
 | days with ≥ 1 message – university | 58% | **97%** |
 | late-night share (00–05) – university | 12.7% | **20.5%** |
 | morning share (06–11) – university | 6.0% | 8.0% |
-| detected change-point | Oct 2024 (drop) | Apr 2024 (rise) |
+| detected change-point | Oct 2024 (drop) | Sep 2024 (rise) |
 
-- **The main comparison is the right-hand column.** Across the platform where my friends were, I send *78% more* messages a day at university than at school, and I send something on almost every day.
-- **The WhatsApp column shows where my messages went.** WhatsApp carries all of my school-phase messages in this data. At university it carries 9.7 of my 49.9 messages a day, about a fifth, and these go almost entirely to my close friends and gaming friends. The October 2024 drop on WhatsApp marks the move to Instagram, where my new friendships are.
+- **The main comparison is the right-hand column.** Across the platform where my friends were, I send *52% more* messages a day at university than at school, and I send something on almost every day.
+- **The WhatsApp column shows where my messages went.** WhatsApp carries all of my school-phase messages in this data. At university it carries 9.8 of my 49.9 messages a day, about a fifth, and these go almost entirely to my close friends and gaming friends. The October 2024 drop on WhatsApp marks the move to Instagram, where my new friendships are.
 - **I text later at university on both platforms together and on WhatsApp alone,** and mornings empty out in both. The late-night share is 20.5% across both platforms and 12.7% on WhatsApp alone, so the conversations on Instagram are the later ones. After the time-zone conversion, the hour profiles of the two platforms correlate at r = 0.83 in the university phase, so the late-night shift isn't produced by one platform alone.
 
 **The platform follows the people.** Going to university gave me new friend groups, those groups use a different app, and most of my messaging moved there with them.
@@ -225,12 +234,12 @@ WhatsApp has more messages overall (214,366 vs 153,856), mostly from other peopl
 
 | | Arabic-script share, school | university | Cramér's V | Holm p |
 |---|--:|--:|--:|--:|
-| **All senders, WhatsApp** | **9.0%** | **0.9%** | 0.18 | < 10⁻³⁰⁰ |
-| All senders, both platforms | 9.0% | 1.1% | 0.20 | < 10⁻³⁰⁰ |
-| My messages, WhatsApp | 1.4% | 0.7% | 0.03 | 1·10⁻⁵ |
-| My messages, both platforms | 1.4% | 1.5% | 0.01 | 0.43 (n.s.) |
+| **All senders, WhatsApp** | **8.6%** | **0.9%** | 0.17 | < 10⁻³⁰⁰ |
+| All senders, both platforms | 8.6% | 1.1% | 0.19 | < 10⁻³⁰⁰ |
+| My messages, WhatsApp | 1.2% | 0.7% | 0.03 | 0.001 |
+| My messages, both platforms | 1.2% | 1.5% | 0.01 | 0.02 |
 
-- **I write almost entirely in Latin script** (98–99%) in both phases, and my overall Arabic share doesn't change significantly.
+- **I write almost entirely in Latin script** (98–99%) in both phases. My Arabic share falls slightly on WhatsApp (1.2% → 0.7%) and rises slightly across both platforms (1.2% → 1.5%). Both tests are below 0.05, but the effect sizes are close to zero (V ≤ 0.03), so in practice nothing changed.
 - **What changed is *other people's* Arabic.** In the school-era WhatsApp chats, about 10% of other senders' messages contained Arabic script, mostly between autumn 2023 and spring 2024. At university it is about 1%. This reflects a change in *who* I talk to (school class groups vs friend groups), not in how I write.
 - **Script is not language:** Arabic written in Latin letters ("7abibi", "inshallah") counts as Latin, so this measures script, not language.
 
@@ -238,14 +247,14 @@ The full table is in [`results/language_summary.md`](results/language_summary.md
 
 ## Limitations
 
-- **Instagram during school is missing.** I used Instagram only a little during school, and none of that is in the data: I only included university chats, and they start in September 2024. The school numbers are therefore slightly low.
+- **Instagram during school is missing.** I used Instagram only a little during school, and none of that is in the data: I only included university chats, and they start in September 2024. The school numbers are therefore somewhat low, by an amount I can't measure exactly.
 - **Snapchat is missing.** My university friend groups also use Snapchat, which is not in the data. The university numbers are therefore a lower bound on how much I message.
 - **The Instagram chats were chosen by hand.** I picked my university friend groups and two 1-on-1 chats, so they are not my whole inbox.
 - **Time-zone conversion.** The Pacific → Istanbul conversion is inferred from the data (r = −0.32 → 0.83) and from the export's other timestamps, not stated by Instagram. After the conversion, the best alignment is a further 1-hour shift (r = 0.86). That could be a real difference in how I use the two apps, or a small residual offset.
 - **Group type and platform overlap.** "University friends" are exactly the Instagram chats, and every other group type is on WhatsApp. Differences between the university type and the others mix *who* the group is with *which app* it uses.
 - **Pseudonyms across platforms.** The same friend usually has different display names on WhatsApp and Instagram (often Latin vs Arabic script), so one person can get two pseudonyms. "128 distinct senders" overcounts people.
 - **Survivorship:** I only have chats I'm still in. Groups I left are missing.
-- **Group chats are mostly other people.** Only 16.2% of all messages are mine, which is why every hypothesis test uses my own messages.
+- **Group chats are mostly other people.** Only 16.7% of all messages are mine, which is why every hypothesis test uses my own messages.
 - **Script ≠ language.** Arabizi (Arabic typed in Latin letters) counts as Latin, so the Arabic share is a lower bound on how much Arabic is used.
 - **n = 1.** This describes my own habits and does not generalise to other students. The p-values treat messages as independent, which they aren't (they come in bursts), so read them as "this is a large, consistent difference", not as exact probabilities.
 
