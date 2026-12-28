@@ -1,7 +1,11 @@
 {
-  "_comment": "Copy to data/instagram_chats.json (git-ignored) and list the inbox folders to include. Keys are folder names under your_instagram_activity/messages/inbox, copied to data/raw/instagram/. 'label' is the generic name used in all public output; 'type' is direct or friends. All values below are placeholders.",
+  "_comment": "Copy to data/instagram_chats.json (git-ignored) and list the inbox folders to include. Keys are folder names under your_instagram_activity/messages/inbox, copied to data/raw/instagram/. 'label' is the generic name used in all public output; give several folders the same label to merge them into one group. 'type' is direct or friends. All keys below are placeholders.",
   "chats": {
-    "examplegroup_0000000000000000":  {"label": "University_Group_1", "type": "friends"},
-    "examplefriend_0000000000000000": {"label": "University_DM_1",    "type": "direct"}
+    "examplegroup_0000000000000000":        {"label": "University_Main_Friend_Group",    "type": "friends"},
+    "examplegroupsecond_0000000000000000":  {"label": "University_Main_Friend_Group",    "type": "friends"},
+    "exampleothergroup_0000000000000000":   {"label": "University_Friend_Group_2",       "type": "friends"},
+    "examplefirstyear_0000000000000000":    {"label": "University_1st_Year_Friends",     "type": "friends"},
+    "exampleclosegroup_0000000000000000":   {"label": "University_Close_1st_Year_Group", "type": "friends"},
+    "examplefriend_0000000000000000":       {"label": "University_DM_1",                 "type": "direct"}
   }
 }

@@ -42,6 +42,11 @@ GROUP_NAMES = {"school": "School chats", "close_friends": "Close friends",
                "gaming_friends": "Gaming friends", "university": "University friends (Instagram)"}
 GROUP_COLORS = {"school": "#55A868", "close_friends": "#4C72B0", "gaming_friends": "#DD8452",
                 "university": PLATFORM_COLORS["instagram"]}
+# groups and 1-on-1s inside the university type, in display order
+UNI_COLORS = {"University_Main_Friend_Group": "#257DE0", "University_1st_Year_Friends": "#F47230",
+              "University_Friend_Group_2": "#00B894", "University_Close_1st_Year_Group": "#F2A600",
+              "University_DM_1": "#EE7FAC", "University_DM_2": "#008A17"}
+MIN_PROFILE_MESSAGES = 100  # smaller groups get no hour-of-day profile
 
 sns.set_theme(style="whitegrid", context="notebook")
 plt.rcParams.update({"figure.dpi": 120, "savefig.bbox": "tight"})
@@ -106,9 +111,10 @@ def overview(df: pd.DataFrame) -> None:
         f"- Period: **{df['timestamp'].min():%d %b %Y} → {df['timestamp'].max():%d %b %Y}**",
         f"- Media / non-text messages: {df['is_media'].mean():.1%}, deleted: {df['is_deleted'].mean():.1%}", "")
     t = df.groupby("chat_name").agg(
-        platform=("platform", "first"), type=("chat_type", "first"),
+        platform=("platform", "first"), type=("chat_type", "first"), chats=("thread", "nunique"),
         messages=("message_text", "size"), mine=("is_me", "sum"),
         senders=("sender", "nunique"), first=("timestamp", "min"), last=("timestamp", "max"),
+        busiest_hour=("hour", lambda h: h.value_counts().idxmax()),
     ).reindex(chat_order(df))
     t["my_share"] = (t["mine"] / t["messages"]).map("{:.1%}".format)
     t["first"] = t["first"].dt.strftime("%Y-%m-%d")
@@ -120,7 +126,7 @@ def overview(df: pd.DataFrame) -> None:
 def monthly_volume(df: pd.DataFrame) -> pd.DataFrame:
     # WhatsApp chats individually, Instagram as one band (one band per Instagram chat would be
     # unreadable; the per-platform split is in platform_comparison)
-    ig_band = f"Instagram ({df.loc[df['platform'] == 'instagram', 'chat_name'].nunique()} chats)"
+    ig_band = f"Instagram ({df.loc[df['platform'] == 'instagram', 'thread'].nunique()} chats)"
     band = df["chat_name"].where(df["platform"] == "whatsapp", ig_band)
     m = df.assign(band=band).groupby(["month", "band"]).size().unstack(fill_value=0)
     m = m.reindex(columns=[c for c in WA_CHATS + [ig_band] if c in m.columns])
@@ -275,7 +281,7 @@ def group_types(df: pd.DataFrame) -> pd.DataFrame:
     """Compare the four kinds of chat: volume over time, hour-of-day rhythm, my share."""
     say("## Group types", "")
     g = df.groupby("group_type")
-    t = g.agg(chats=("chat_name", "nunique"), messages=("message_text", "size"), mine=("is_me", "sum"),
+    t = g.agg(chats=("thread", "nunique"), messages=("message_text", "size"), mine=("is_me", "sum"),
               senders=("sender", "nunique"), first=("timestamp", "min"), last=("timestamp", "max"))
     t["my_share"] = t["mine"] / t["messages"]
     by_phase = df.groupby(["group_type", "phase"], observed=False).size().unstack(fill_value=0)
@@ -334,6 +340,93 @@ def group_types(df: pd.DataFrame) -> pd.DataFrame:
     axes[1].yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
     axes[1].legend(fontsize=8)
     fig.savefig(FIG / "12_group_type_comparison.png")
+    plt.close(fig)
+    return t
+
+
+# --- 4c. Inside the university groups ---------------------------------------------
+def university_groups(df: pd.DataFrame) -> pd.DataFrame:
+    """Compare the friend groups and 1-on-1s inside the university type (all on Instagram)."""
+    say("## Inside the university groups", "")
+    uni = df[df["group_type"] == "university"]
+    order = [c for c in UNI_COLORS if c in set(uni["chat_name"])]
+    assert set(order) == set(uni["chat_name"]), "every university label needs a colour in UNI_COLORS"
+    g = uni.groupby("chat_name")
+    monthly = uni.groupby(["month", "chat_name"]).size().unstack(fill_value=0)
+    t = g.agg(chats=("thread", "nunique"), messages=("message_text", "size"), mine=("is_me", "sum"),
+              senders=("sender", "nunique"), first=("timestamp", "min"), last=("timestamp", "max")).reindex(order)
+    t["my_share"] = t["mine"] / t["messages"]
+    t["share of university messages"] = t["messages"] / len(uni)
+    t["peak month"] = monthly.idxmax().reindex(order).astype(str)
+    t["peak messages"] = monthly.max().reindex(order)
+    t["late-night share (00–05)"] = g["hour"].apply(lambda h: (h < 6).mean())
+    t["share 22–01"] = g["hour"].apply(lambda h: h.isin([22, 23, 0, 1]).mean())
+    t["busiest hour"] = g["hour"].agg(lambda h: h.value_counts().idxmax())
+    out = t.copy()
+    for c in ["first", "last"]:
+        out[c] = out[c].dt.strftime("%Y-%m-%d")
+    for c in ["my_share", "share of university messages", "late-night share (00–05)", "share 22–01"]:
+        out[c] = out[c].map("{:.1%}".format)
+    say("Per group (all senders unless stated):", "", out.to_markdown(), "")
+    kind = uni.groupby(uni["chat_type"].eq("direct").map({True: "1-on-1 chats", False: "friend groups"}))["is_me"]
+    say("My share: " + ", ".join(f"{k} {v.mean():.1%} ({v.sum():,} of {len(v):,})" for k, v in kind) + ".", "")
+    full = pd.period_range(uni["month"].min(), uni["month"].max(), freq="M")
+    monthly = monthly.reindex(index=full, columns=order, fill_value=0)
+    say("Messages per month:", "", monthly.to_markdown(), "")
+
+    # figure 13: stacked bars, because groups start and stop within a month
+    x = np.arange(len(full))
+    fig, ax = plt.subplots(figsize=(13, 5))
+    bottom = np.zeros(len(full))
+    for c in order:
+        ax.bar(x, monthly[c], bottom=bottom, width=0.85, color=UNI_COLORS[c], edgecolor="white", lw=0.6, label=c)
+        bottom += monthly[c].values
+    mine = uni[uni["is_me"]].groupby("month").size().reindex(full, fill_value=0)
+    ax.plot(x, mine.values, color="black", lw=2, marker="o", ms=3, label="sent by me")
+    ax.set_xticks(x[1::3], [f"{m:%b %Y}" for m in full.to_timestamp()[1::3]])
+    ax.set(title="Monthly messages in the university groups (Instagram)", ylabel="messages / month")
+    ax.margins(x=0.01)
+    ax.grid(axis="x", visible=False)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=4, fontsize=9, frameon=False)
+    fig.savefig(FIG / "13_university_groups_monthly.png")
+    plt.close(fig)
+
+    # figure 14: one panel per group, against the profile of all university messages
+    shown = [c for c in order if t.loc[c, "messages"] >= MIN_PROFILE_MESSAGES]
+    left_out = [c for c in order if c not in shown]
+    say(f"Hour-of-day profiles: groups with fewer than {MIN_PROFILE_MESSAGES} messages are left out "
+        f"({', '.join(left_out) if left_out else 'none are that small'}).", "")
+    prof = lambda h: h.value_counts(normalize=True).reindex(range(24), fill_value=0)
+    fig, axes = plt.subplots(2, 3, figsize=(14, 6.4), sharex=True, sharey=True)
+    for ax, c in zip(axes.flat, shown):
+        ax.plot(range(24), prof(uni["hour"]).values, color="#999999", lw=1.5, ls="--", label="all university groups")
+        ax.plot(range(24), prof(uni.loc[uni["chat_name"] == c, "hour"]).values, color=UNI_COLORS[c], lw=2.2, label="this group")
+        ax.axvspan(-0.5, 5.5, color="#333", alpha=0.07)
+        ax.set_title(f"{c} (n = {t.loc[c, 'messages']:,})", fontsize=10)
+        ax.set(xticks=range(0, 24, 3), xlim=(-0.5, 23.5))
+        ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+    axes[0, 0].yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(0.04))
+    for ax in axes.flat[len(shown):]:
+        ax.set_visible(False)
+    for ax in axes[1]:
+        ax.set_xlabel("hour of day")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("share of messages")
+    axes[0, 0].legend(fontsize=8, loc="upper center")
+    fig.suptitle("Hour-of-day profile of each university group (all senders)", fontsize=13)
+    fig.tight_layout()
+    fig.savefig(FIG / "14_university_groups_hours.png")
+    plt.close(fig)
+
+    # figure 15: my share of the messages in each group
+    fig, ax = plt.subplots(figsize=(9, 3.6))
+    s = t["my_share"][::-1]
+    bars = ax.barh(s.index, s.values, height=0.65, color=[UNI_COLORS[c] for c in s.index])
+    ax.bar_label(bars, labels=[f"{v:.0%}" for v in s], padding=4, fontsize=10)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+    ax.set(title="My share of the messages in each university group", xlabel="share sent by me", xlim=(0, 0.6))
+    ax.grid(axis="y", visible=False)
+    fig.savefig(FIG / "15_university_groups_my_share.png")
     plt.close(fig)
     return t
 
@@ -419,11 +512,11 @@ def platform_comparison(df: pd.DataFrame) -> None:
     say(f"Instagram share of university-phase messages: {ig_share_uni:.1%} of all, {ig_share_uni_me:.1%} of mine.", "")
 
     # (b) totals by platform
-    tot = df.groupby("platform").agg(chats=("chat_name", "nunique"), messages=("message_text", "size"),
+    tot = df.groupby("platform").agg(chats=("thread", "nunique"), messages=("message_text", "size"),
                                      sent_by_me=("is_me", "sum"), senders=("sender", "nunique"),
                                      first=("timestamp", "min"), last=("timestamp", "max"))
     tot = tot.reindex(["whatsapp", "instagram"])
-    tot.loc["total"] = [df["chat_name"].nunique(), len(df), df["is_me"].sum(), df["sender"].nunique(),
+    tot.loc["total"] = [df["thread"].nunique(), len(df), df["is_me"].sum(), df["sender"].nunique(),
                         df["timestamp"].min(), df["timestamp"].max()]
     tot["first"] = pd.to_datetime(tot["first"]).dt.strftime("%Y-%m-%d")
     tot["last"] = pd.to_datetime(tot["last"]).dt.strftime("%Y-%m-%d")
@@ -502,6 +595,7 @@ def main() -> None:
     phase_volume(df)
     time_of_day(df)
     group_types(df)
+    university_groups(df)
     platform_comparison(df)
     (RES / "summary.md").write_text("# Results summary (auto-generated by src/analysis.py)\n\n" + "\n".join(report), encoding="utf-8")
     print(f"\nwrote {RES / 'summary.md'} and figures to {FIG}")

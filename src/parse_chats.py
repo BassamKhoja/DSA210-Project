@@ -121,6 +121,7 @@ def parse_whatsapp(cfg: dict) -> list[dict]:
         rows.extend(parse_file(f, meta["label"], meta["type"] == "direct"))
     for r in rows:
         r["platform"] = "whatsapp"
+        r["thread"] = r["chat_name"] + "#1"  # one export per WhatsApp chat
         r["era"] = "school_to_university"  # these chats span the whole transition
     return rows
 
@@ -129,6 +130,7 @@ def build_dataframe(include_instagram: bool = True) -> pd.DataFrame:
     """Parse every source into one DataFrame.
 
     Columns: timestamp, sender, chat_name, message_text, platform, era, chat_type, group_type,
+    thread (which export chat a message came from; several Instagram chats can share a chat_name),
     is_system / is_media / is_deleted / is_me, plus time features.
     `era` is a per-chat source label; the analysis assigns life phases from the timestamp.
     """
@@ -168,7 +170,7 @@ def build_dataframe(include_instagram: bool = True) -> pd.DataFrame:
     df["is_weekend"] = ts.dt.dayofweek >= 5
     df["n_chars"] = df["message_text"].str.len().where(~df["is_media"] & ~df["is_system"], 0)
     df["n_words"] = df["message_text"].str.split().str.len().where(~df["is_media"] & ~df["is_system"], 0)
-    lead = ["timestamp", "sender", "chat_name", "message_text", "platform", "era", "chat_type", "group_type"]
+    lead = ["timestamp", "sender", "chat_name", "message_text", "platform", "era", "chat_type", "group_type", "thread"]
     df = df[lead + [c for c in df.columns if c not in lead]]
     return df.sort_values("timestamp", kind="stable").reset_index(drop=True)
 

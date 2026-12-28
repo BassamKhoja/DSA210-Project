@@ -7,7 +7,7 @@ I exported 17 group and one-on-one chats from WhatsApp and Instagram: **373,530 
 - **School chats:** two WhatsApp class groups (`School_Class_1`, `School_Class_2`) and three 1-on-1 chats with school friends (`School_DM_1`–`3`)
 - **Close friends:** one WhatsApp group (`Close_Friends_1`)
 - **Gaming friends:** two WhatsApp groups (`Gaming_1`, `Gaming_2`)
-- **University friends:** the 9 Instagram chats (`University_Group_1`–`7`, `University_DM_1`–`2`)
+- **University friends:** four friend groups on Instagram (`University_Main_Friend_Group`, `University_1st_Year_Friends`, `University_Friend_Group_2`, `University_Close_1st_Year_Group`) and two 1-on-1 chats (`University_DM_1`–`2`)
 
 The question:
 
@@ -34,7 +34,7 @@ At school my friends were on WhatsApp. At university my friend groups are on Ins
 - **I text much later.** A fifth of my university messages are sent between midnight and 6 a.m., compared with 7% at school. Midnight and 1 a.m. are now nearly as busy as the busiest afternoon hour.
 - **My social circle moved.** At school, 55% of my messages went to my close friends and 35% to school chats. At university, the school class groups are silent, the 1-on-1 chats with school friends have nearly stopped, the gaming group (started April 2024) has become one of my main chats, and the university friend groups on Instagram carry most of the volume. The gaming and university groups are also the late-night ones.
 
-> ℹ️ None of the 9 Instagram chats has messages before 3 Sep 2024, so the school-phase numbers are WhatsApp only.
+> ℹ️ None of the Instagram chats has messages before 3 Sep 2024, so the school-phase numbers are WhatsApp only.
 
 ---
 
@@ -52,30 +52,29 @@ The project uses **only my own WhatsApp and Instagram exports**: no external or 
 
 By platform: WhatsApp has 8 chats, 219,674 messages and 28,218 of mine; Instagram has 9 chats, 153,856 messages and 34,157 of mine.
 
+**Chats and groups.** A *chat* is one exported thread; a *group* is a group of friends. Four of the 9 Instagram chats belong to the same friend group, so they are merged into `University_Main_Friend_Group`. That turns 9 chats into 6 units: four friend groups and two 1-on-1s. Merging only changes labels, not message counts.
+
 ¹ Two class groups (20,537 messages, 1,867 of mine) and three 1-on-1 chats (9,639 messages, 4,588 of mine). After graduation the class groups have only 22 messages in total: 12 in the summer gap and 10 at university. The 1-on-1 chats have 306 in the summer gap and 161 at university. Their last messages are from June 2025 (`School_DM_1`), October 2026 (`School_DM_2`) and 7 June 2024, a week before graduation (`School_DM_3`).
 
 <details>
-<summary>Per-chat table</summary>
+<summary>Table per chat or group</summary>
 
-| chat | platform | group type | messages | sent by me | active |
-|:--|:--|:--|--:|--:|:--|
-| Close_Friends_1 | WhatsApp | close friends | 127,084 | 15,369 | 2022-12 → 2026-11 |
-| Gaming_1 | WhatsApp | gaming friends | 59,599 | 6,020 | 2024-04 → 2026-11 ² |
-| School_Class_1 | WhatsApp | school | 13,384 | 512 | 2023-09 → 2026-11 |
-| School_Class_2 | WhatsApp | school | 7,153 | 1,355 | 2022-12 → 2026-11 |
-| School_DM_1 | WhatsApp | school (1-on-1) | 4,331 | 1,954 | 2022-12 → 2025-06 |
-| School_DM_2 | WhatsApp | school (1-on-1) | 3,158 | 1,522 | 2022-12 → 2026-10 |
-| Gaming_2 | WhatsApp | gaming friends | 2,815 | 374 | 2024-05 → 2026-10 |
-| School_DM_3 | WhatsApp | school (1-on-1) | 2,150 | 1,112 | 2022-12 → 2024-06 |
-| University_Group_1 | Instagram | university | 82,629 | 18,464 | 2025-01 → 2026-09 |
-| University_Group_2 | Instagram | university | 37,419 | 6,413 | 2024-09 → 2025-12 |
-| University_Group_3 | Instagram | university | 9,112 | 2,006 | 2026-09 → 2026-11 |
-| University_Group_4 | Instagram | university | 8,571 | 1,233 | 2024-11 → 2025-03 |
-| University_DM_1 | Instagram | university (1-on-1) | 5,215 | 2,622 | 2024-09 → 2026-11 |
-| University_Group_5 | Instagram | university | 3,860 | 755 | 2024-11 → 2025-01 |
-| University_DM_2 | Instagram | university (1-on-1) | 3,810 | 2,032 | 2024-09 → 2026-11 |
-| University_Group_6 | Instagram | university | 2,038 | 367 | 2025-03 → 2026-11 |
-| University_Group_7 | Instagram | university | 1,202 | 265 | 2024-10 → 2024-12 |
+| chat or group | platform | group type | messages | sent by me | my share | active | busiest hour |
+|:--|:--|:--|--:|--:|--:|:--|--:|
+| Close_Friends_1 | WhatsApp | close friends | 127,084 | 15,369 | 12.1% | 2022-12 → 2026-11 | 19:00 |
+| Gaming_1 | WhatsApp | gaming friends | 59,599 | 6,020 | 10.1% | 2024-04 → 2026-11 ² | 22:00 |
+| School_Class_1 | WhatsApp | school | 13,384 | 512 | 3.8% | 2023-09 → 2026-11 | 21:00 |
+| School_Class_2 | WhatsApp | school | 7,153 | 1,355 | 18.9% | 2022-12 → 2026-11 | 23:00 |
+| School_DM_1 | WhatsApp | school (1-on-1) | 4,331 | 1,954 | 45.1% | 2022-12 → 2025-06 | 23:00 |
+| School_DM_2 | WhatsApp | school (1-on-1) | 3,158 | 1,522 | 48.2% | 2022-12 → 2026-10 | 20:00 |
+| Gaming_2 | WhatsApp | gaming friends | 2,815 | 374 | 13.3% | 2024-05 → 2026-10 | 21:00 |
+| School_DM_3 | WhatsApp | school (1-on-1) | 2,150 | 1,112 | 51.7% | 2022-12 → 2024-06 | 14:00 |
+| University_Main_Friend_Group (4 chats) | Instagram | university | 104,172 | 22,458 | 21.6% | 2024-11 → 2026-11 | 23:00 |
+| University_1st_Year_Friends | Instagram | university | 37,419 | 6,413 | 17.1% | 2024-09 → 2025-12 | 23:00 |
+| University_DM_1 | Instagram | university (1-on-1) | 5,215 | 2,622 | 50.3% | 2024-09 → 2026-11 | 01:00 |
+| University_DM_2 | Instagram | university (1-on-1) | 3,810 | 2,032 | 53.3% | 2024-09 → 2026-11 | 01:00 |
+| University_Friend_Group_2 | Instagram | university | 2,038 | 367 | 18.0% | 2025-03 → 2026-11 | 01:00 |
+| University_Close_1st_Year_Group | Instagram | university | 1,202 | 265 | 22.0% | 2024-10 → 2024-12 | 17:00 |
 
 ² I created the group on 13 Jan 2023, but the export contains no messages until 7 Apr 2024. The only 2023 lines are WhatsApp's own "encryption" and "group created" notices, which the parser drops on purpose as system lines.
 </details>
@@ -89,7 +88,7 @@ By platform: WhatsApp has 8 chats, 219,674 messages and 28,218 of mine; Instagra
 
 **Privacy:** the raw exports are **not** in this repo (`data/` is git-ignored).
 - **Senders** are pseudonymised (`me`, `P001`…) across both platforms before anything is saved.
-- **No real names or chat titles are published.** Every chat has a generic label made of its group type and a number (`School_Class_1`, `Gaming_1`, `University_DM_1`…), numbered from largest to smallest within the type.
+- **No real names or chat titles are published.** Every chat or group has a generic label (`School_Class_1`, `Gaming_1`, `University_Main_Friend_Group`, `University_DM_1`…).
 - **Which export folders to include,** and the label of each, are listed in two git-ignored configs. [`whatsapp_chats.example.json`](whatsapp_chats.example.json) and [`instagram_chats.example.json`](instagram_chats.example.json) show the format.
 - **One-on-one chats** (`School_DM_1`–`3`, `University_DM_1`–`2`) are published only as aggregates (counts, shares, dates and hour-of-day profiles) under neutral labels.
 - **Only aggregate tables and charts** are published for every chat, never message text.
@@ -102,7 +101,7 @@ By platform: WhatsApp has 8 chats, 219,674 messages and 28,218 of mine; Instagra
 - Summer gap: 15 Jun – 18 Sep 2024 (left out of the before/after tests)
 - University: from the first day on **19 Sep 2024**
 
-Phases are assigned from each message's **timestamp**. The `group_type` column (added by [`src/parse_chats.py`](src/parse_chats.py)) and the `era` column are per-chat labels and are *not* used to decide phases. No Instagram message falls in the school phase. 11,805 Instagram messages were sent in the two weeks before term (3–18 Sep 2024), so they count as summer-gap messages.
+Phases are assigned from each message's **timestamp**. The `group_type` column (added by [`src/parse_chats.py`](src/parse_chats.py)) and the `era` column are labels of the chat and are *not* used to decide phases. No Instagram message falls in the school phase. 11,805 Instagram messages were sent in the two weeks before term (3–18 Sep 2024), so they count as summer-gap messages.
 
 ## 2. Monthly volume
 
@@ -118,7 +117,7 @@ I took the mean number of messages *I* send per day in each month (log scale) an
 
 ![Change-point](figures/03_changepoint.png)
 
-- **With both platforms, the change-point is in September 2024**, the month university starts, and it is a *rise*: 31.8 → 51.5 messages/day. That is when the university groups on Instagram begin. Volume peaks the month after, in Oct 2024 (137 messages/day).
+- **With both platforms, the change-point is in September 2024**, the month university starts, and it is a *rise*: 31.8 → 51.5 messages/day. That is when the first university group on Instagram begins. Volume peaks the month after, in Oct 2024 (137 messages/day).
 - **It is a close call.** A split in April 2024, when the `Gaming_1` group starts, fits almost as well (its error is about 1% larger). Without the 1-on-1 chats with school friends, April 2024 comes out first. So my volume rises in two steps, a new gaming group in spring and the university groups in autumn, and a method that looks for only one change has to pick between them. Even the best split leaves most of the month-to-month variation unexplained.
 - **On WhatsApp alone, the change-point is October 2024, and it is a *drop*.** That is when my conversations move to the new Instagram groups (section 7).
 
@@ -176,7 +175,7 @@ Message counts and hour figures include all senders. The busiest hour is the hou
 - **The school group type as a whole** goes from 29,687 to 171 messages.
 - **Close friends** carry the school years: 55% of *my* school-phase messages go to `Close_Friends_1`. The group stays active at university (35,587 messages) but becomes a smaller part of my week: 10% of my university messages.
 - **Gaming friends** start in April 2024 (the close second in section 3), so they have only 2½ months of the school phase (6,460 messages) against 52,203 messages at university. At university they are busier than the close-friends group in 15 of 27 months, peaking in Mar 2026.
-- **University friends** arrive at full speed: their biggest month is the first one, Sep 2024 (17,407 messages). They account for 62% of all university-phase messages and about 80% of mine.
+- **University friends** arrive at full speed: their biggest month is the first one, Sep 2024 (17,407 messages, almost all in `University_1st_Year_Friends`). They account for 62% of all university-phase messages and about 80% of mine.
 
 ### Hour-of-day profile and my share
 
@@ -188,7 +187,33 @@ Message counts and hour figures include all senders. The busiest hour is the hou
   - School chats: 21.1% → 31.6%. In the class groups I mostly read (9.1%); in the 1-on-1 chats I write 48% of the messages. The rise at university only reflects that the 1-on-1 chats are nearly all that is left (161 of 171 messages).
   - Close friends: 11.9% → 11.6%. The same at school and at university.
   - Gaming friends: 29.8% → 7.0%. In spring 2024 the gaming group was small and I wrote a large part of it; at university it is much busier and I write a smaller share.
-  - University friends: 22.7%, about twice my share in the close-friends group. This is partly because two of the nine Instagram chats are 1-on-1 conversations, where I write about half the messages. The Instagram group chats alone range from 14% to 22%.
+  - University friends: 22.7%, about twice my share in the close-friends group. This is partly because two of the six units are 1-on-1 chats, where I write about half the messages. In the four friend groups my share ranges from 17% to 22%.
+
+### Inside the university groups
+
+![Monthly volume of the university groups](figures/13_university_groups_monthly.png)
+
+| group | messages | share of university messages | my share | 00–05 share | busiest hour | peak month |
+|:--|--:|--:|--:|--:|--:|:--|
+| University_Main_Friend_Group (4 chats) | 104,172 | 67.7% | 21.6% | 20.0% | 23:00 | Jul 2026 |
+| University_1st_Year_Friends | 37,419 | 24.3% | 17.1% | 16.4% | 23:00 | Sep 2024 |
+| University_Friend_Group_2 | 2,038 | 1.3% | 18.0% | 27.5% | 01:00 | Jun 2026 |
+| University_Close_1st_Year_Group | 1,202 | 0.8% | 22.0% | 20.5% | 17:00 | Nov 2024 |
+| University_DM_1 | 5,215 | 3.4% | 50.3% | 33.3% | 01:00 | Dec 2024 |
+| University_DM_2 | 3,810 | 2.5% | 53.3% | 22.8% | 01:00 | Oct 2024 |
+
+- **One group carries most of it.** `University_Main_Friend_Group` holds 68% of all university messages. It starts in Nov 2024 and is the biggest university group in every month since.
+- **The first-year groups fade early.** `University_1st_Year_Friends` sent 76% of its messages in Sep and Oct 2024, stayed below 100 a month from Aug 2025 and ended in Dec 2025. `University_Close_1st_Year_Group` lasted five weeks (30 Oct – 4 Dec 2024).
+- **`University_Friend_Group_2` is small and recent.** It starts in Mar 2025 and has about 80% of its messages from May 2026 on.
+
+![Hour-of-day profile of each university group](figures/14_university_groups_hours.png)
+
+- **The latest conversations are the 1-on-1s and the small second group.** `University_DM_1` has a third of its messages between midnight and 6 a.m., `University_Friend_Group_2` 28% and `University_DM_2` 23%, and all three are busiest at 1 a.m. The two biggest groups are busiest at 23:00, and `University_1st_Year_Friends` has the smallest after-midnight share (16%).
+- No group was left out of this figure: all six have more than the minimum of 100 messages. `University_Close_1st_Year_Group` has only 1,202, so its jagged profile should be read with care.
+
+![My share in each university group](figures/15_university_groups_my_share.png)
+
+- **I write half of a 1-on-1 and about a fifth of a group.** My share is 51.6% across the two 1-on-1 chats and 20.4% across the four friend groups.
 
 ## 7. Where the conversations live: WhatsApp at school, Instagram at university
 
@@ -270,9 +295,9 @@ pip install -r requirements.txt
 #           (format: whatsapp_chats.example.json)
 # Instagram: copy the chosen folders from your_instagram_activity/messages/inbox/
 #            into data/raw/instagram/, and list them in data/instagram_chats.json
-#            (format: instagram_chats.example.json)
+#            (format: instagram_chats.example.json; give several folders the same label to merge them)
 python src/parse_chats.py         # -> data/processed/messages.pkl (pseudonymised, git-ignored)
-python src/analysis.py            # -> figures/01-09 and 11-12, results/summary.md
+python src/analysis.py            # -> figures/01-09 and 11-15, results/summary.md
 python src/language.py            # -> figures/10_language_share.png, results/language_summary.md
 
 # or run the whole thing as a notebook (same figures, with explanations):
@@ -283,7 +308,7 @@ jupyter nbconvert --to notebook --execute --inplace analysis_walkthrough.ipynb
 analysis_walkthrough.ipynb   step-by-step notebook (reuses the code in src/)
 src/parse_chats.py           WhatsApp parsing + merging both platforms + pseudonyms + group types
 src/parse_instagram.py       Instagram HTML parsing + Pacific → Istanbul time conversion
-src/analysis.py              charts, change-point detection, hypothesis tests, group types, platform comparison
+src/analysis.py              charts, change-point detection, hypothesis tests, group types, university groups, platform comparison
 src/language.py              Arabic vs Latin script mix
 figures/                     charts used above
 results/summary.md           numbers for sections 1–7

@@ -2,6 +2,7 @@
 
 Input:  data/raw/instagram/<inbox folder>/message_*.html   (git-ignored)
         data/instagram_chats.json  -> which folders to include + their public labels (git-ignored)
+        Several folders may share one label: their messages are merged into one friend group.
 
 Each message in the HTML export is one block:
     <div class="pam _3-95 _2ph- _a6-g uiBoxWhite noborder">
@@ -103,17 +104,29 @@ def to_local(ts):
 
 
 def parse_all() -> tuple[list[dict], dict]:
-    """Parse every configured conversation. Returns (rows, {label: chat_type})."""
+    """Parse every configured conversation. Returns (rows, {label: chat_type}).
+
+    Folders with the same label are concatenated into one group. `thread` numbers the export
+    chats inside each label (University_X#1, #2, ...), so they can still be counted.
+    Pseudonyms and the sort by timestamp are applied later, to all rows together, so a person
+    keeps one pseudonym across merged chats.
+    """
     cfg = load_config()
-    rows, types, unparsed = [], {}, 0
+    rows, types, n_threads, unparsed = [], {}, {}, 0
     for folder, meta in cfg.items():
         path = RAW_DIR / folder
         if not path.exists():
             print(f"warning: no export found for {meta['label']}")
             continue
-        r, bad = parse_folder(path, meta["label"])
+        label = meta["label"]
+        assert types.get(label, meta["type"]) == meta["type"], f"{label}: merged chats need the same type"
+        types[label] = meta["type"]
+        n_threads[label] = n_threads.get(label, 0) + 1
+        r, bad = parse_folder(path, label)
+        for row in r:
+            row["thread"] = f"{label}#{n_threads[label]}"
         rows.extend(r)
         unparsed += bad
-        types[meta["label"]] = meta["type"]
-    print(f"instagram: {len(rows):,} blocks parsed from {len(types)} chats, {unparsed} unparseable blocks skipped")
+    print(f"instagram: {len(rows):,} blocks parsed from {sum(n_threads.values())} chats "
+          f"({len(types)} groups after merging), {unparsed} unparseable blocks skipped")
     return rows, types

@@ -8,25 +8,22 @@
 - Period: **11 Dec 2022 → 30 Nov 2026**
 - Media / non-text messages: 10.3%, deleted: 0.2%
 
-| chat_name          | platform   | type           |   messages |   mine |   senders | first      | last       | my_share   |
-|:-------------------|:-----------|:---------------|-----------:|-------:|----------:|:-----------|:-----------|:-----------|
-| Close_Friends_1    | whatsapp   | friends        |     127084 |  15369 |        10 | 2022-12-11 | 2026-11-28 | 12.1%      |
-| Gaming_1           | whatsapp   | friends_gaming |      59599 |   6020 |         7 | 2024-04-07 | 2026-11-30 | 10.1%      |
-| School_Class_1     | whatsapp   | school_class   |      13384 |    512 |        40 | 2023-09-26 | 2026-11-28 | 3.8%       |
-| School_Class_2     | whatsapp   | school_class   |       7153 |   1355 |        28 | 2022-12-11 | 2026-11-04 | 18.9%      |
-| School_DM_1        | whatsapp   | direct         |       4331 |   1954 |         2 | 2022-12-14 | 2025-06-17 | 45.1%      |
-| School_DM_2        | whatsapp   | direct         |       3158 |   1522 |         2 | 2022-12-19 | 2026-10-08 | 48.2%      |
-| Gaming_2           | whatsapp   | friends_gaming |       2815 |    374 |         9 | 2024-05-01 | 2026-10-08 | 13.3%      |
-| School_DM_3        | whatsapp   | direct         |       2150 |   1112 |         2 | 2022-12-24 | 2024-06-07 | 51.7%      |
-| University_Group_1 | instagram  | friends        |      82629 |  18464 |        12 | 2025-01-09 | 2026-09-23 | 22.3%      |
-| University_Group_2 | instagram  | friends        |      37419 |   6413 |        33 | 2024-09-12 | 2025-12-31 | 17.1%      |
-| University_Group_3 | instagram  | friends        |       9112 |   2006 |         5 | 2026-09-21 | 2026-11-30 | 22.0%      |
-| University_Group_4 | instagram  | friends        |       8571 |   1233 |        11 | 2024-11-03 | 2025-03-27 | 14.4%      |
-| University_DM_1    | instagram  | direct         |       5215 |   2622 |         2 | 2024-09-22 | 2026-11-30 | 50.3%      |
-| University_Group_5 | instagram  | friends        |       3860 |    755 |        11 | 2024-11-02 | 2025-01-15 | 19.6%      |
-| University_DM_2    | instagram  | direct         |       3810 |   2032 |         2 | 2024-09-03 | 2026-11-26 | 53.3%      |
-| University_Group_6 | instagram  | friends        |       2038 |    367 |        20 | 2025-03-25 | 2026-11-30 | 18.0%      |
-| University_Group_7 | instagram  | friends        |       1202 |    265 |         6 | 2024-10-30 | 2024-12-04 | 22.0%      |
+| chat_name                       | platform   | type           |   chats |   messages |   mine |   senders | first      | last       |   busiest_hour | my_share   |
+|:--------------------------------|:-----------|:---------------|--------:|-----------:|-------:|----------:|:-----------|:-----------|---------------:|:-----------|
+| Close_Friends_1                 | whatsapp   | friends        |       1 |     127084 |  15369 |        10 | 2022-12-11 | 2026-11-28 |             19 | 12.1%      |
+| Gaming_1                        | whatsapp   | friends_gaming |       1 |      59599 |   6020 |         7 | 2024-04-07 | 2026-11-30 |             22 | 10.1%      |
+| School_Class_1                  | whatsapp   | school_class   |       1 |      13384 |    512 |        40 | 2023-09-26 | 2026-11-28 |             21 | 3.8%       |
+| School_Class_2                  | whatsapp   | school_class   |       1 |       7153 |   1355 |        28 | 2022-12-11 | 2026-11-04 |             23 | 18.9%      |
+| School_DM_1                     | whatsapp   | direct         |       1 |       4331 |   1954 |         2 | 2022-12-14 | 2025-06-17 |             23 | 45.1%      |
+| School_DM_2                     | whatsapp   | direct         |       1 |       3158 |   1522 |         2 | 2022-12-19 | 2026-10-08 |             20 | 48.2%      |
+| Gaming_2                        | whatsapp   | friends_gaming |       1 |       2815 |    374 |         9 | 2024-05-01 | 2026-10-08 |             21 | 13.3%      |
+| School_DM_3                     | whatsapp   | direct         |       1 |       2150 |   1112 |         2 | 2022-12-24 | 2024-06-07 |             14 | 51.7%      |
+| University_Main_Friend_Group    | instagram  | friends        |       4 |     104172 |  22458 |        18 | 2024-11-02 | 2026-11-30 |             23 | 21.6%      |
+| University_1st_Year_Friends     | instagram  | friends        |       1 |      37419 |   6413 |        33 | 2024-09-12 | 2025-12-31 |             23 | 17.1%      |
+| University_DM_1                 | instagram  | direct         |       1 |       5215 |   2622 |         2 | 2024-09-22 | 2026-11-30 |              1 | 50.3%      |
+| University_DM_2                 | instagram  | direct         |       1 |       3810 |   2032 |         2 | 2024-09-03 | 2026-11-26 |              1 | 53.3%      |
+| University_Friend_Group_2       | instagram  | friends        |       1 |       2038 |    367 |        20 | 2025-03-25 | 2026-11-30 |              1 | 18.0%      |
+| University_Close_1st_Year_Group | instagram  | friends        |       1 |       1202 |    265 |         6 | 2024-10-30 | 2024-12-04 |             17 | 22.0%      |
 
 ## Data-driven transition point
 
@@ -47,25 +44,22 @@ Mann-Whitney U on messages/day: p=1.83e-13 (school mean 32.8/day, university mea
 
 Messages per chat by phase (all senders):
 
-| chat_name          |   Secondary school |   University |   University / school |
-|:-------------------|-------------------:|-------------:|----------------------:|
-| Close_Friends_1    |              83017 |        35587 |                  0.43 |
-| Gaming_1           |               5107 |        52201 |                 10.22 |
-| School_Class_1     |              13364 |            8 |                  0    |
-| School_Class_2     |               7151 |            2 |                  0    |
-| School_DM_1        |               3964 |          131 |                  0.03 |
-| School_DM_2        |               3058 |           30 |                  0.01 |
-| Gaming_2           |               1353 |            2 |                  0    |
-| School_DM_3        |               2150 |            0 |                  0    |
-| University_Group_1 |                  0 |        82629 |                nan    |
-| University_Group_2 |                  0 |        25731 |                nan    |
-| University_Group_3 |                  0 |         9112 |                nan    |
-| University_Group_4 |                  0 |         8571 |                nan    |
-| University_DM_1    |                  0 |         5215 |                nan    |
-| University_Group_5 |                  0 |         3860 |                nan    |
-| University_DM_2    |                  0 |         3693 |                nan    |
-| University_Group_6 |                  0 |         2038 |                nan    |
-| University_Group_7 |                  0 |         1202 |                nan    |
+| chat_name                       |   Secondary school |   University |   University / school |
+|:--------------------------------|-------------------:|-------------:|----------------------:|
+| Close_Friends_1                 |              83017 |        35587 |                  0.43 |
+| Gaming_1                        |               5107 |        52201 |                 10.22 |
+| School_Class_1                  |              13364 |            8 |                  0    |
+| School_Class_2                  |               7151 |            2 |                  0    |
+| School_DM_1                     |               3964 |          131 |                  0.03 |
+| School_DM_2                     |               3058 |           30 |                  0.01 |
+| Gaming_2                        |               1353 |            2 |                  0    |
+| School_DM_3                     |               2150 |            0 |                  0    |
+| University_Main_Friend_Group    |                  0 |       104172 |                nan    |
+| University_1st_Year_Friends     |                  0 |        25731 |                nan    |
+| University_DM_1                 |                  0 |         5215 |                nan    |
+| University_DM_2                 |                  0 |         3693 |                nan    |
+| University_Friend_Group_2       |                  0 |         2038 |                nan    |
+| University_Close_1st_Year_Group |                  0 |         1202 |                nan    |
 
 Words per text message: school median 3 (mean 5.52), university median 3 (mean 4.28); Mann-Whitney p=6.04e-05.
 
@@ -113,6 +107,55 @@ My share of messages by group type and phase:
 | Close friends                  | 11.9%              | 11.6%        |
 | Gaming friends                 | 29.8%              | 7.0%         |
 | University friends (Instagram) | –                  | 22.7%        |
+
+## Inside the university groups
+
+Per group (all senders unless stated):
+
+| chat_name                       |   chats |   messages |   mine |   senders | first      | last       | my_share   | share of university messages   | peak month   |   peak messages | late-night share (00–05)   | share 22–01   |   busiest hour |
+|:--------------------------------|--------:|-----------:|-------:|----------:|:-----------|:-----------|:-----------|:-------------------------------|:-------------|----------------:|:---------------------------|:--------------|---------------:|
+| University_Main_Friend_Group    |       4 |     104172 |  22458 |        18 | 2024-11-02 | 2026-11-30 | 21.6%      | 67.7%                          | 2026-07      |            8882 | 20.0%                      | 29.0%         |             23 |
+| University_1st_Year_Friends     |       1 |      37419 |   6413 |        33 | 2024-09-12 | 2025-12-31 | 17.1%      | 24.3%                          | 2024-09      |           17283 | 16.4%                      | 27.8%         |             23 |
+| University_Friend_Group_2       |       1 |       2038 |    367 |        20 | 2025-03-25 | 2026-11-30 | 18.0%      | 1.3%                           | 2026-06      |             458 | 27.5%                      | 30.9%         |              1 |
+| University_Close_1st_Year_Group |       1 |       1202 |    265 |         6 | 2024-10-30 | 2024-12-04 | 22.0%      | 0.8%                           | 2024-11      |             851 | 20.5%                      | 17.6%         |             17 |
+| University_DM_1                 |       1 |       5215 |   2622 |         2 | 2024-09-22 | 2026-11-30 | 50.3%      | 3.4%                           | 2024-12      |            1370 | 33.3%                      | 39.6%         |              1 |
+| University_DM_2                 |       1 |       3810 |   2032 |         2 | 2024-09-03 | 2026-11-26 | 53.3%      | 2.5%                           | 2024-10      |            1426 | 22.8%                      | 27.7%         |              1 |
+
+My share: 1-on-1 chats 51.6% (4,654 of 9,025), friend groups 20.4% (29,503 of 144,831).
+
+Messages per month:
+
+|         |   University_Main_Friend_Group |   University_1st_Year_Friends |   University_Friend_Group_2 |   University_Close_1st_Year_Group |   University_DM_1 |   University_DM_2 |
+|:--------|-------------------------------:|------------------------------:|----------------------------:|----------------------------------:|------------------:|------------------:|
+| 2024-09 |                              0 |                         17283 |                           0 |                                 0 |                 5 |               119 |
+| 2024-10 |                              0 |                         11011 |                           0 |                               343 |               400 |              1426 |
+| 2024-11 |                           7325 |                          1631 |                           0 |                               851 |               592 |              1375 |
+| 2024-12 |                           3111 |                          2359 |                           0 |                                 8 |              1370 |               246 |
+| 2025-01 |                           4134 |                          3013 |                           0 |                                 0 |               347 |                 0 |
+| 2025-02 |                           1368 |                           470 |                           0 |                                 0 |                79 |                 0 |
+| 2025-03 |                           1330 |                           340 |                          32 |                                 0 |                15 |                 0 |
+| 2025-04 |                           2086 |                           442 |                          54 |                                 0 |                26 |                 0 |
+| 2025-05 |                           4872 |                           648 |                          54 |                                 0 |                98 |                 0 |
+| 2025-06 |                           4986 |                            49 |                          74 |                                 0 |                81 |                 0 |
+| 2025-07 |                           3130 |                           130 |                          41 |                                 0 |               133 |                 0 |
+| 2025-08 |                           4922 |                             5 |                           7 |                                 0 |                77 |                 0 |
+| 2025-09 |                           4146 |                            28 |                           0 |                                 0 |                73 |                 0 |
+| 2025-10 |                           4807 |                             7 |                           0 |                                 0 |                10 |                16 |
+| 2025-11 |                           2699 |                             0 |                           7 |                                 0 |               119 |               330 |
+| 2025-12 |                           6944 |                             3 |                          12 |                                 0 |               196 |                50 |
+| 2026-01 |                           6385 |                             0 |                          12 |                                 0 |               111 |                 0 |
+| 2026-02 |                           3823 |                             0 |                           4 |                                 0 |               138 |                 0 |
+| 2026-03 |                           3666 |                             0 |                          91 |                                 0 |               109 |                 0 |
+| 2026-04 |                           2871 |                             0 |                          30 |                                 0 |               112 |                 0 |
+| 2026-05 |                           2867 |                             0 |                         249 |                                 0 |               318 |                 0 |
+| 2026-06 |                           3104 |                             0 |                         458 |                                 0 |               169 |                 0 |
+| 2026-07 |                           8882 |                             0 |                         280 |                                 0 |               144 |                 0 |
+| 2026-08 |                           4980 |                             0 |                         217 |                                 0 |                71 |               133 |
+| 2026-09 |                           3790 |                             0 |                         136 |                                 0 |               115 |                73 |
+| 2026-10 |                           4303 |                             0 |                         131 |                                 0 |               114 |                21 |
+| 2026-11 |                           3641 |                             0 |                         149 |                                 0 |               193 |                21 |
+
+Hour-of-day profiles: groups with fewer than 100 messages are left out (none are that small).
 
 ## WhatsApp vs Instagram
 
