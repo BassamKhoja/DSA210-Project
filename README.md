@@ -107,7 +107,7 @@ Phases are assigned from each message's **timestamp**. The `group_type` column (
 
 ![Monthly volume by chat](figures/01_monthly_volume_by_chat.png)
 
-The school class groups (green and red) stop at graduation. The 1-on-1 chats with school friends (`School_DM_1`–`3`: purple, brown and olive) nearly stop too, with 161 messages at university. `Close_Friends_1` (blue) dominates the school years. At university, most volume is split between the `Gaming_1` group (orange) and Instagram (pink).
+WhatsApp chats are in cool colours, the university groups on Instagram in warm ones. The school class groups (purple and light blue) stop at graduation. The 1-on-1 chats with school friends (`School_DM_1`–`3`: dark green, light green and lavender) nearly stop too, with 161 messages at university. `Close_Friends_1` (blue) dominates the school years. At university, most volume is split between `Gaming_1` (teal) and the university groups: first `University_1st_Year_Friends` (orange), then `University_Main_Friend_Group` (magenta).
 
 ![School vs friend groups](figures/02_school_vs_friends_share.png)
 

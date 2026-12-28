@@ -42,10 +42,13 @@ GROUP_NAMES = {"school": "School chats", "close_friends": "Close friends",
                "gaming_friends": "Gaming friends", "university": "University friends (Instagram)"}
 GROUP_COLORS = {"school": "#55A868", "close_friends": "#4C72B0", "gaming_friends": "#DD8452",
                 "university": PLATFORM_COLORS["instagram"]}
+# one fixed colour per chat or group in every chart: cool = WhatsApp, warm = university (Instagram)
+WA_COLORS = dict(zip(WA_CHATS, ["#2467B8", "#12A594", "#5B3FA8", "#6AABF1",
+                                "#1B7F3B", "#7CC47B", "#007A99", "#9A86EA"]))
 # groups and 1-on-1s inside the university type, in display order
-UNI_COLORS = {"University_Main_Friend_Group": "#257DE0", "University_1st_Year_Friends": "#F47230",
-              "University_Friend_Group_2": "#00B894", "University_Close_1st_Year_Group": "#F2A600",
-              "University_DM_1": "#EE7FAC", "University_DM_2": "#008A17"}
+UNI_COLORS = {"University_Main_Friend_Group": "#C13584", "University_1st_Year_Friends": "#F47230",
+              "University_Friend_Group_2": "#EE8DB8", "University_Close_1st_Year_Group": "#F2A600",
+              "University_DM_1": "#98234D", "University_DM_2": "#E5484D"}
 MIN_PROFILE_MESSAGES = 100  # smaller groups get no hour-of-day profile
 
 sns.set_theme(style="whitegrid", context="notebook")
@@ -124,28 +127,31 @@ def overview(df: pd.DataFrame) -> None:
 
 # --- 2. Monthly volume -------------------------------------------------------
 def monthly_volume(df: pd.DataFrame) -> pd.DataFrame:
-    # WhatsApp chats individually, Instagram as one band (one band per Instagram chat would be
-    # unreadable; the per-platform split is in platform_comparison)
-    ig_band = f"Instagram ({df.loc[df['platform'] == 'instagram', 'thread'].nunique()} chats)"
-    band = df["chat_name"].where(df["platform"] == "whatsapp", ig_band)
+    # one band per WhatsApp chat and per university group; the small university 1-on-1s share a band
+    uni_dm = df["group_type"].eq("university") & df["chat_type"].eq("direct")
+    dm_band = f"University_DMs ({df.loc[uni_dm, 'chat_name'].nunique()})"
+    band = df["chat_name"].mask(uni_dm, dm_band)
+    colors = {**WA_COLORS, **{c: col for c, col in UNI_COLORS.items() if "_DM_" not in c},
+              dm_band: UNI_COLORS["University_DM_1"]}
     m = df.assign(band=band).groupby(["month", "band"]).size().unstack(fill_value=0)
-    m = m.reindex(columns=[c for c in WA_CHATS + [ig_band] if c in m.columns])
+    assert set(m.columns) <= set(colors), "every chat needs a colour in WA_COLORS or UNI_COLORS"
+    m = m.reindex(columns=[c for c in colors if c in m.columns])
     full = pd.period_range(m.index.min(), m.index.max(), freq="M")
     m = m.reindex(full, fill_value=0)
     x = m.index.to_timestamp()
 
-    tab10 = sns.color_palette("tab10")
-    chat_colors = tab10[:6] + tab10[7:]  # skip pink: too close to the Instagram colour
-    colors = chat_colors[:len(m.columns) - 1] + [PLATFORM_COLORS["instagram"]]
     fig, ax = plt.subplots(figsize=(13, 5.5))
-    ax.stackplot(x, m.T.values, labels=m.columns, alpha=0.9, colors=colors)
+    bands = ax.stackplot(x, m.T.values, colors=[colors[c] for c in m.columns], lw=0.4, edgecolor="white")
     mine = df[df["is_me"]].groupby("month").size().reindex(full, fill_value=0)
-    ax.plot(x, mine.values, color="black", lw=2, label="sent by me")
-    ax.set(title="Monthly messages by chat (WhatsApp chats + Instagram combined)",
+    line, = ax.plot(x, mine.values, color="black", lw=2)
+    ax.set(title="Monthly messages by chat (WhatsApp + Instagram)",
            ylabel="messages / month", xlabel="")
     ax.margins(x=0)
     shade_phases(ax)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=5, fontsize=9, frameon=False)
+    handles = dict(zip(m.columns, bands))
+    by_volume = m.sum().sort_values(ascending=False).index  # legend order, down the columns
+    ax.legend([handles[c] for c in by_volume] + [line], [*by_volume, "sent by me"],
+              loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=3, fontsize=9, frameon=False)
     fig.savefig(FIG / "01_monthly_volume_by_chat.png")
     plt.close(fig)
 
